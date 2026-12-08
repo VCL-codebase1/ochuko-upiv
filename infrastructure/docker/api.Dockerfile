@@ -13,7 +13,9 @@ RUN pnpm --filter @ochuko/api... install --frozen-lockfile --offline \
     && pnpm --filter @ochuko/api build \
     && pnpm --filter @ochuko/api deploy --legacy --prod /runtime
 
-FROM node:24.23.0-bookworm-slim
+FROM node:24.23.0-alpine
+RUN apk upgrade --no-cache \
+    && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx /opt/yarn* /usr/local/bin/yarn*
 ENV NODE_ENV=production PORT=3000
 WORKDIR /repo/apps/api
 COPY --from=build --chown=node:node /runtime/node_modules ./node_modules

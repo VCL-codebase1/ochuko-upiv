@@ -13,6 +13,7 @@ for attempt in {1..30}; do
   if [[ "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:3000/v1/public/verify/ci-startup)" = 503 ]]; then
     exit 0
   fi
+  echo "Waiting for API startup ($attempt/30)"
   sleep 1
 done
 echo 'API did not start within 30 seconds' >&2

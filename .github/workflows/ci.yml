@@ -63,6 +63,12 @@ jobs:
           fi
       - run: pnpm test:coverage
       - run: pnpm build && pnpm mobile:budget
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: coverage
+          path: apps/*/coverage/
+          retention-days: 14
 
   integration:
     runs-on: ubuntu-24.04
