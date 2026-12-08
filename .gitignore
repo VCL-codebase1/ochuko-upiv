@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.turbo/
+.expo/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+apps/mobile/android/
+apps/mobile/ios/

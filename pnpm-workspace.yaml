@@ -1,0 +1,11 @@
+packages:
+  - apps/*
+  - packages/*
+onlyBuiltDependencies:
+  - '@nestjs/core'
+  - esbuild
+  - sharp
+  - unrs-resolver
+# Expo CLI's declared Zod 3 range has no patched release for GHSA-mrhx-c7xc-m3w5.
+overrides:
+  '@expo/cli>zod': 4.6.7

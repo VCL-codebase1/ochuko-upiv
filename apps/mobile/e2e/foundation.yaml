@@ -1,0 +1,16 @@
+appId: com.ochuko.upiv
+---
+- launchApp:
+    clearState: true
+- assertVisible: 'Check a product code'
+- tapOn:
+    id: verify-code
+- assertVisible: 'Enter a valid product code'
+- tapOn:
+    id: product-code
+- inputText: 'ochuko-e2e-placeholder'
+- hideKeyboard
+- tapOn:
+    id: verify-code
+- assertVisible: 'Verification temporarily unavailable'
+- assertNotVisible: 'This build has no verification service configured.'

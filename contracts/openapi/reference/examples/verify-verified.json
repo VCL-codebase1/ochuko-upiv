@@ -1,0 +1,29 @@
+{
+  "status": "verified",
+  "statusLabel": "Verified identifier",
+  "message": "The identifier was issued by Ochuko and matches an active product record. This check does not certify the physical contents or safety of the item.",
+  "checkedAt": "2026-12-06T21:45:00Z",
+  "policyVersion": "verify-2026-12-01",
+  "product": {
+    "name": "Example Product",
+    "brand": "Example Brand",
+    "manufacturer": "Example Manufacturer Ltd",
+    "countryOfOrigin": "NG",
+    "batchNumber": "BATCH-EXAMPLE-001",
+    "expiryDate": "2027-12-31",
+    "evidenceLevel": 4
+  },
+  "alerts": [],
+  "provenance": [
+    {
+      "claim": "product identity",
+      "source": "Ochuko Product Registry",
+      "validationMethod": "approved product record",
+      "validatedAt": "2026-12-06T20:00:00Z",
+      "freshUntil": "2026-12-06T22:00:00Z",
+      "status": "validated"
+    }
+  ],
+  "risk": {"level": "none", "explanation": "No configured anomaly threshold was triggered.", "isConclusive": false},
+  "limitations": ["A signed identifier can be copied to another physical item.", "Check packaging condition and product details."]
+}

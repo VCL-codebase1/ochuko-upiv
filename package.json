@@ -1,0 +1,42 @@
+{
+  "name": "ochuko-upiv",
+  "private": true,
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": "24.23.0",
+    "pnpm": "10.34.9"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "turbo run typecheck",
+    "test": "pnpm test:unit && pnpm test:contract && pnpm test:integration",
+    "test:unit": "turbo run test:unit",
+    "test:integration": "pnpm --filter @ochuko/api test:integration",
+    "test:contract": "pnpm api:bundle && pnpm --filter @ochuko/api test:contract",
+    "test:e2e": "maestro test apps/mobile/e2e/foundation.yaml",
+    "db:migrate": "pnpm --filter @ochuko/api db:migrate",
+    "db:seed": "pnpm --filter @ochuko/api db:seed",
+    "api:lint": "redocly lint --config contracts/redocly.yaml contracts/openapi/openapi.yaml",
+    "api:bundle": "redocly bundle --config contracts/redocly.yaml contracts/openapi/openapi.yaml --output contracts/dist/openapi.yaml",
+    "api:diff": "node scripts/api-diff.mjs",
+    "api:generate": "pnpm api:bundle && openapi-typescript contracts/dist/openapi.yaml --output packages/api-client/src/generated.ts",
+    "api:check-generated": "pnpm api:bundle && openapi-typescript contracts/dist/openapi.yaml --output packages/api-client/src/generated.ts --check",
+    "docker:up": "docker compose up -d --wait",
+    "docker:down": "docker compose down"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@redocly/cli": "2.88.0",
+    "eslint": "10.16.0",
+    "globals": "16.5.0",
+    "openapi-typescript": "7.13.0",
+    "prettier": "3.10.2",
+    "turbo": "2.11.14",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.75.0"
+  }
+}

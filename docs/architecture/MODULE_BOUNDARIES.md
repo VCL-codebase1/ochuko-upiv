@@ -1,0 +1,16 @@
+# Module boundaries
+
+| Boundary                                 | Responsibility                                                                                      | Foundation status                                                                           |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Identity and organizations               | User credentials, sessions, MFA, memberships, organizations and facilities                          | Reusable organization guard. Identity endpoints, session resolver and policy matrix pending |
+| Product registry and regulatory evidence | Product, version, documentation, review and approval, with separate regulatory authority validation | Draft contracts and schema                                                                  |
+| Batches, manufacturing and imports       | Batch registration, quality release, consignment and external mappings                              | Draft contracts and schema                                                                  |
+| Serialization and activation             | Identifier issuance, print reconciliation, lifecycle transitions and revocation                     | Crypto primitives and schema                                                                |
+| Verification and reports                 | Public code lookup, projection, safety outcomes and suspicious-scan intake                          | Account-free lookup returning 503. Remaining operations pending                             |
+| Trace, retail and market                 | Traceability, aggregation, stock and market collaboration                                           | Draft contracts and schema                                                                  |
+| Regulation, recall and investigations    | Jurisdiction, notices, restrictions, authorized findings and case evidence                          | Draft contracts and schema                                                                  |
+| Intelligence, labs, passport and impact  | Decision support, evidence and downstream claims                                                    | Draft contracts and schema                                                                  |
+| Connect, billing and usage               | Integrations, commercial usage and invoicing                                                        | Draft contracts and schema                                                                  |
+| Platform                                 | Audit, consent, idempotency, notifications and operations                                           | Audit serialization helper, config, logs and private process probe                          |
+
+As each boundary is implemented, put transport controllers and DTO validation at the edge of that module. Application services coordinate use cases and transaction boundaries. Domain logic owns explicit transitions. Repositories use only their module’s data, with named service interfaces for cross-module access. Keep transaction-scoped privileges and audit writes alongside the mutation. Use minor units or exact decimal for money.

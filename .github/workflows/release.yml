@@ -1,0 +1,71 @@
+name: Release API to staging
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-staging
+  cancel-in-progress: false
+
+jobs:
+  image:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      packages: write
+      actions: read
+    outputs:
+      image: ${{ steps.build.outputs.image }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Require passing CI for this commit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          run="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=main&head_sha=$GITHUB_SHA&status=success" --jq '.workflow_runs[0].id // empty')"
+          test -n "$run"
+      - name: Build and publish immutable API image
+        id: build
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}/api"
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker buildx build --push --tag "$image:$GITHUB_SHA" \
+            --file infrastructure/docker/api.Dockerfile \
+            --metadata-file "$RUNNER_TEMP/api-build.json" .
+          digest="$(jq -er '."containerimage.digest"' "$RUNNER_TEMP/api-build.json")"
+          echo "image=$image@$digest" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    runs-on: ubuntu-24.04
+    needs: image
+    environment: staging
+    timeout-minutes: 12
+    steps:
+      - name: Deploy and check staging through SSH
+        env:
+          IMAGE: ${{ needs.image.outputs.image }}
+          SSH_HOST: ${{ secrets.OCHUKO_SSH_HOST }}
+          SSH_USER: ${{ secrets.OCHUKO_SSH_USER }}
+          SSH_KEY: ${{ secrets.OCHUKO_SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.OCHUKO_SSH_KNOWN_HOSTS }}
+        run: |
+          [[ "$SSH_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]+$ ]]
+          [[ "$SSH_USER" =~ ^[a-z_][a-z0-9_-]*$ ]]
+          [[ "$IMAGE" =~ ^ghcr\.io/[a-z0-9._-]+/[a-z0-9._/-]+@sha256:[a-f0-9]{64}$ ]]
+          ssh_dir="$(mktemp -d)"
+          trap 'rm -rf -- "$ssh_dir"' EXIT
+          chmod 700 "$ssh_dir"
+          umask 077
+          printf '%s\n' "$SSH_KEY" > "$ssh_dir/key"
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          ssh -i "$ssh_dir/key" -o BatchMode=yes -o StrictHostKeyChecking=yes \
+            -o IdentitiesOnly=yes -o "UserKnownHostsFile=$ssh_dir/known_hosts" \
+            "$SSH_USER@$SSH_HOST" /srv/ochuko/deploy.sh "$IMAGE"

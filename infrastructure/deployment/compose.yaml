@@ -1,0 +1,55 @@
+x-service-logging: &service-logging
+  driver: local
+  options:
+    max-size: '10m'
+    max-file: '5'
+services:
+  edge:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      OCHUKO_HOSTNAME: ${OCHUKO_HOSTNAME:?Set the deployed hostname}
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      api:
+        condition: service_healthy
+    logging: *service-logging
+  api:
+    image: ${OCHUKO_API_IMAGE:?Provide an immutable API image reference}
+    restart: unless-stopped
+    env_file: /etc/ochuko/api.runtime.env
+    environment:
+      NODE_ENV: production
+      PORT: '3000'
+      TRUST_PROXY_HOPS: '1'
+    healthcheck:
+      test: [CMD, node, scripts/healthcheck.mjs]
+      interval: 15s
+      timeout: 8s
+      retries: 4
+      start_period: 10s
+    mem_limit: 512m
+    cpus: 1
+    read_only: true
+    tmpfs: /tmp
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    logging: *service-logging
+  migrate:
+    image: ${OCHUKO_API_IMAGE:?Provide an immutable API image reference}
+    profiles: [maintenance]
+    env_file: /etc/ochuko/api.migrate.env
+    command: [node, scripts/db.mjs, migrate]
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    logging: *service-logging
+volumes:
+  caddy-data:
+  caddy-config:

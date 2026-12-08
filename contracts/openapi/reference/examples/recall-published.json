@@ -1,0 +1,12 @@
+{
+  "id": "4f6eab0c-50f8-4cba-a2d6-8ab4ab9dcd55",
+  "title": "Example batch safety recall",
+  "reason": "quality",
+  "scopeType": "batch",
+  "status": "published",
+  "effectiveAt": "2026-12-06T21:00:00Z",
+  "publishedAt": "2026-12-06T21:01:10Z",
+  "affectedCount": 2400,
+  "recoveredQuantity": 0,
+  "outstandingQuantity": 2400
+}

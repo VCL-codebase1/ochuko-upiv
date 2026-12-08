@@ -1,0 +1,16 @@
+{
+  "id": "e3d23c38-47e6-46a5-92db-35c0ba5b3e95",
+  "jobNumber": "SER-2026-0000142",
+  "productId": "9d8c2398-4dc1-4a7c-9637-229a2c7f7c8a",
+  "batchId": "0f4e9f88-e4ea-4854-90ae-87c4d5b5d6cd",
+  "quantityRequested": 5000,
+  "quantityGenerated": 0,
+  "quantityExported": 0,
+  "quantityPrinted": 0,
+  "quantityApplied": 0,
+  "quantityRejected": 0,
+  "quantityVoided": 0,
+  "quantityUnused": 0,
+  "status": "queued",
+  "createdAt": "2026-12-06T21:45:00Z"
+}

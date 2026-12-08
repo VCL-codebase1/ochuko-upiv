@@ -1,0 +1,39 @@
+x-postgres: &postgres
+  image: postgis/postgis:16-3.5
+  platform: linux/amd64
+  volumes:
+    - ./infrastructure/database/init/01-runtime.sh:/docker-entrypoint-initdb.d/20-runtime.sh:ro
+  healthcheck:
+    test:
+      [
+        CMD-SHELL,
+        'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"',
+      ]
+    interval: 3s
+    timeout: 3s
+    retries: 30
+x-environment: &environment
+  POSTGRES_USER: ochuko_migrator
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local_migration_only}
+  POSTGRES_RUNTIME_PASSWORD: ${POSTGRES_RUNTIME_PASSWORD:-local_runtime_only}
+services:
+  db:
+    <<: *postgres
+    environment:
+      <<: *environment
+      POSTGRES_DB: ochuko
+    ports:
+      - '127.0.0.1:${POSTGRES_PORT:-5432}:5432'
+    volumes:
+      - ./infrastructure/database/init/01-runtime.sh:/docker-entrypoint-initdb.d/20-runtime.sh:ro
+      - postgres-data:/var/lib/postgresql/data
+  test-db:
+    <<: *postgres
+    environment:
+      <<: *environment
+      POSTGRES_DB: ochuko_test
+    ports:
+      - '127.0.0.1:${POSTGRES_TEST_PORT:-5433}:5432'
+    tmpfs: /var/lib/postgresql/data
+volumes:
+  postgres-data:

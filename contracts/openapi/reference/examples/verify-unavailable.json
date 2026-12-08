@@ -1,0 +1,8 @@
+{
+  "status": "verification_unavailable",
+  "statusLabel": "Verification temporarily unavailable",
+  "message": "Ochuko could not confirm that all required safety and product records are current. Do not treat this response as a successful verification.",
+  "checkedAt": "2026-12-06T21:45:00Z",
+  "policyVersion": "verify-2026-12-01",
+  "limitations": ["A critical source exceeded the configured freshness threshold.", "Try again when the service is available or contact the relevant authority/seller."]
+}

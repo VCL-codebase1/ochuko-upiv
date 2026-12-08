@@ -1,0 +1,9 @@
+extends:
+  - recommended
+rules:
+  operation-operationId: error
+  operation-summary: error
+  operation-description: error
+  no-unresolved-refs: error
+  no-invalid-media-type-examples: error
+  no-unused-components: warn

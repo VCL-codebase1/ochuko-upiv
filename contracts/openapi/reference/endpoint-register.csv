@@ -1,0 +1,120 @@
+method,path,operationId,tag,summary,srd,auth,request,response
+GET,/v1/public/verify/{code},verifyPublicCode,Public Verification,Verify a V1-UPIC or supported QR resolver token,VER-001;VER-002;VER-003;VER-004;VER-005;VER-006;VER-007;VER-008;VER-009;VER-010;VER-011;VER-017;NFR-020,Public,,PublicVerificationResponse
+POST,/v1/public/verify/image,verifyPublicCodeImage,Public Verification,Decode and verify a QR image,VER-001;VER-018,Public,VerifyImageRequest,PublicVerificationResponse
+POST,/v1/public/reports,submitPublicSuspiciousReport,Consumer Reports,Submit a suspicious-product report without an account,VER-012;RPT-001;RPT-002;RPT-003;PRV-001;PRV-003,Public,SuspiciousReportCreate,ReportAcknowledgement
+GET,/v1/public/safety-alerts,listPublicSafetyAlerts,Public Verification,List currently published public safety alerts,VER-011;RCL-004,Public,,PageGeneric
+GET,/v1/public/education,getConsumerEducation,Consumer Education,Retrieve localized consumer verification guidance,EDU-001;EDU-002,Public,,PageGeneric
+GET,/v1/auth/context,getAuthContext,Identity & Organizations,Resolve current principal and active organization memberships,IAM-001;IAM-003;IAM-004,Bearer,,AuthContext
+POST,/v1/organizations,createOrganization,Identity & Organizations,Register an organization for onboarding review,IAM-011;IAM-012;IAM-017,Bearer,OrganizationCreate,Organization
+GET,/v1/organizations,listOrganizations,Identity & Organizations,List organizations visible to the caller,IAM-001;IAM-002,Bearer,,PageOrganizations
+GET,/v1/organizations/{organizationId},getOrganization,Identity & Organizations,Get organization profile and onboarding status,IAM-002;IAM-017;IAM-018,Bearer,,Organization
+POST,/v1/organizations/{organizationId}/submit,submitOrganization,Identity & Organizations,Submit organization profile and evidence for review,IAM-013;IAM-018,Bearer,,Accepted
+POST,/v1/organizations/{organizationId}/decision,decideOrganization,Identity & Organizations,"Approve, reject, return, suspend or reinstate an organization",IAM-013;IAM-018;WF-001;WF-002;WF-003;WF-004,Bearer,DecisionRequest,Organization
+GET,/v1/organizations/{organizationId}/members,listOrganizationMembers,Identity & Organizations,List organization memberships and assigned roles,IAM-004;IAM-014,Bearer,,PageGeneric
+POST,/v1/organizations/{organizationId}/members,inviteOrganizationMember,Identity & Organizations,Invite a user and assign organization roles,IAM-004;IAM-014;IAM-002,Bearer,MemberInvite,Accepted
+DELETE,/v1/organizations/{organizationId}/members/{membershipId},revokeOrganizationMembership,Identity & Organizations,Suspend or revoke a membership,IAM-010;IAM-014;AUD-001,Bearer,,Accepted
+GET,/v1/organizations/{organizationId}/facilities,listOrganizationFacilities,Identity & Organizations,List organization facilities,IAM-017;IAM-002,Bearer,,PageGeneric
+POST,/v1/organizations/{organizationId}/facilities,createOrganizationFacility,Identity & Organizations,Create a facility under an organization,IAM-017;IAM-002,Bearer,FacilityCreate,Facility
+GET,/v1/organizations/{organizationId}/facilities/{facilityId},getOrganizationFacility,Identity & Organizations,Get facility details,IAM-017;IAM-002,Bearer,,Facility
+POST,/v1/evidence/uploads,initiateEvidenceUpload,Evidence & Documents,Create a time-limited upload for an evidence document,WF-001;PRV-001,Bearer,EvidenceUploadInit,EvidenceUploadResult
+POST,/v1/evidence/{documentId}/complete,completeEvidenceUpload,Evidence & Documents,Finalize upload and run file integrity and malware checks,WF-001;AUD-001,Bearer,,EvidenceReference
+GET,/v1/evidence/{documentId},getEvidenceDocument,Evidence & Documents,Get evidence metadata and validation provenance,REG-004;RGL-003;PRV-009,Bearer,,EvidenceReference
+POST,/v1/products,createProduct,Product Registry,Create a draft product master record,REG-001;REG-002;REG-003,Bearer,ProductCreate,Product
+GET,/v1/products,listProducts,Product Registry,List products in the caller authorized scope,REG-001;IAM-002,Bearer,,PageProducts
+GET,/v1/products/{productId},getProduct,Product Registry,Get product master and current approved version,REG-001;REG-007;REG-008,Bearer,,Product
+PATCH,/v1/products/{productId},updateProduct,Product Registry,Create a controlled product version change,REG-005;REG-007,Bearer,ProductPatch,Product
+POST,/v1/products/{productId}/submit,submitProductForReview,Product Registry,Submit a product version for approval,REG-005;REG-006;WF-001,Bearer,ProductSubmit,Accepted
+POST,/v1/products/{productId}/decision,decideProduct,Product Registry,"Approve, reject, return for evidence or suspend product",REG-005;REG-006;REG-010;WF-002;WF-003;WF-004,Bearer,DecisionRequest,Product
+GET,/v1/products/{productId}/regulatory-records,listProductRegulatoryRecords,Regulatory Evidence,List product regulatory registrations and certificates,REG-004;REG-008;REG-009,Bearer,,PageGeneric
+POST,/v1/products/{productId}/regulatory-records,createProductRegulatoryRecord,Regulatory Evidence,Attach a sourced regulatory record to a product,REG-004;REG-010;RGL-003;PRV-009,Bearer,RegulatoryRecordCreate,EvidenceReference
+POST,/v1/batches,createProductionBatch,Batches & Imports,Create a production batch for an approved product,MFR-004;SER-003;REG-008,Bearer,BatchCreate,Batch
+GET,/v1/batches,listBatches,Batches & Imports,List production batches in authorized scope,MFR-004;IAM-002,Bearer,,PageBatches
+GET,/v1/batches/{batchId},getBatch,Batches & Imports,Get batch record and serialization totals,SER-003;REG-008,Bearer,,Batch
+POST,/v1/batches/{batchId}/quality-release,releaseBatchQuality,Batches & Imports,Record required batch quality release evidence,MFR-005;SER-005;WF-004,Bearer,DecisionRequest,Accepted
+POST,/v1/import-consignments,createImportConsignment,Imports,Register imported product consignment and evidence,IMP-001;IMP-002;IMP-003;IMP-004;IMP-005,Bearer,ImportConsignmentCreate,GenericRecord
+GET,/v1/import-consignments,listImportConsignments,Imports,List import consignments,IMP-005;IAM-002,Bearer,,PageGeneric
+POST,/v1/import-consignments/{consignmentId}/identifier-mappings,mapExternalIdentifier,Imports,Map verified compatible external serial identifiers,IMP-006;SER-011,Bearer,ExternalIdentifierMapping,GenericRecord
+POST,/v1/serialization/jobs,createSerializationJob,Serialization,Request bulk V1-UPIC issuance for an approved product and batch,SER-001;SER-002;SER-003;SER-004;SER-015;BR-001;BR-002;BR-003,Bearer,SerializationJobCreate,SerializationJob
+GET,/v1/serialization/jobs,listSerializationJobs,Serialization,List serialization jobs,SER-004;SER-012;IAM-002,Bearer,,PageJobs
+GET,/v1/serialization/jobs/{jobId},getSerializationJob,Serialization,Get issuance job progress and reconciliation counts,SER-004;SER-012,Bearer,,SerializationJob
+POST,/v1/serialization/jobs/{jobId}/exports,createSecureSerializationExport,Serialization,Create a time-limited secure code export for an approved print partner,SER-008;SER-015;AUD-001,Bearer,SerializationExportRequest,Accepted
+POST,/v1/serialization/jobs/{jobId}/reconciliation,reconcileSerializationJob,Serialization,"Reconcile generated, exported, printed, applied, rejected, voided and unused codes",SER-012;SER-007,Bearer,ReconciliationRequest,Accepted
+POST,/v1/serialized-items/{itemId}/lifecycle,changeSerializedItemLifecycle,Serialization,"Activate, suspend, revoke or retire a serialized item",SER-005;SER-006;SER-007;SER-015;BR-004;BR-005;AUD-001,Bearer,LifecycleAction,Accepted
+GET,/.well-known/jwks.json,getPublicSigningKeys,Cryptographic Metadata,Retrieve public verification keys for key identifiers,ADM-007,Public,,KeySet
+GET,/v1/consumer/me/verifications,listConsumerVerificationHistory,Consumer Account,List saved verification history for the authenticated consumer,VER-015;PRV-005,Bearer,,PageGeneric
+POST,/v1/consumer/me/consents,recordConsumerConsent,Consumer Account,Record a versioned consent decision for a stated purpose,VER-013;VER-015;PRV-003;PRV-006,Bearer,GenericRecord,Accepted
+POST,/v1/consumer/me/recall-subscriptions,subscribeToRecallNotifications,Consumer Account,Subscribe to relevant recall notifications with consent,VER-015;RCL-005;NOT-001,Bearer,GenericRecord,Accepted
+POST,/v1/trace/events,recordTraceabilityEvent,Traceability,Record an idempotent production or supply-chain event,TRC-001;TRC-002;TRC-004;TRC-005;TRC-009,Bearer,TraceEventCreate,TraceEvent
+GET,/v1/trace/events,listTraceabilityEvents,Traceability,List authorized traceability events,TRC-006;IAM-002,Bearer,,PageTraceEvents
+GET,/v1/trace/items/{itemId}/history,getSerializedItemTraceHistory,Traceability,Get authorized item-level supply-chain history,TRC-006;TRC-009,Bearer,,PageTraceEvents
+POST,/v1/trace/aggregations,createAggregation,Traceability,"Aggregate serialized items into case, carton or pallet",SER-010;TRC-003;TRC-004,Bearer,AggregationCreate,GenericRecord
+POST,/v1/retail/locations,registerRetailLocation,Retail,"Register a retailer, pharmacy or wholesale location",RTL-001,Bearer,FacilityCreate,GenericRecord
+POST,/v1/retail/stock-checks,checkRetailStock,Retail,"Bulk-check received stock for expiry, recall and suspicious status",RTL-002;RTL-003;RTL-006,Bearer,StockCheckRequest,PageGeneric
+POST,/v1/market/associations,registerMarketAssociation,Market,Register a market association and administrator,MKT-001;MKT-005,Bearer,OrganizationCreate,GenericRecord
+POST,/v1/market/traders,registerMarketTrader,Market,Enroll a trader under an approved association,MKT-002;MKT-003;MKT-005,Bearer,TraderCreate,GenericRecord
+GET,/v1/regulatory/search,searchRegulatoryRecords,Regulatory,"Search products, organizations, batches and items within agency jurisdiction",RGL-001;RGL-002;RGL-003;RGL-009,Bearer,,PageGeneric
+POST,/v1/regulatory/actions,createRegulatoryAction,Regulatory,Record an authorized agency action,RGL-006;RGL-007;RGL-009;RGL-010,Bearer,RegulatoryActionCreate,GenericRecord
+POST,/v1/regulatory/safety-alerts,createSafetyAlert,Regulatory,Create an agency-authorized safety alert,RGL-006;RGL-009;VER-011;AUD-001,Bearer,SafetyAlertCreate,GenericRecord
+GET,/v1/regulatory/safety-alerts,listRegulatorySafetyAlerts,Regulatory,List agency-authorized safety alerts,RGL-006;RGL-009,Bearer,,PageGeneric
+GET,/v1/intelligence/anomalies,listScanAnomalies,Intelligence,List explainable scan and trace anomalies for review,INT-001;INT-002;INT-004;INT-008,Bearer,,PageGeneric
+POST,/v1/intelligence/anomalies/{anomalyId}/disposition,dispositionScanAnomaly,Intelligence,Record an authorized human disposition for an anomaly,INT-005;INT-007;INT-008,Bearer,DecisionRequest,GenericRecord
+POST,/v1/recalls,createRecall,Recalls,"Create a product, batch or item-level recall draft",RCL-001;RCL-002;RCL-003,Bearer,RecallCreate,Recall
+GET,/v1/recalls,listRecalls,Recalls,List recalls within authorized scope,RCL-001;RCL-009,Bearer,,PageRecalls
+GET,/v1/recalls/{recallId},getRecall,Recalls,"Get recall scope, publication and reconciliation status",RCL-001;RCL-009,Bearer,,Recall
+POST,/v1/recalls/{recallId}/publish,publishRecall,Recalls,Approve and publish a recall with priority propagation to verification,RCL-003;RCL-004;RCL-005;RCL-009;NFR-011,Bearer,DecisionRequest,Recall
+POST,/v1/recalls/{recallId}/recovery-events,recordRecallRecoveryEvent,Recalls,"Record returned, recovered, disposed or remediated quantities",RCL-006;RCL-007,Bearer,RecallRecoveryEvent,GenericRecord
+POST,/v1/recalls/{recallId}/reconciliation,reconcileRecall,Recalls,"Reconcile affected, recovered, outstanding and disposed quantities",RCL-006;RCL-007,Bearer,RecallReconcile,GenericRecord
+POST,/v1/recalls/{recallId}/close,closeRecall,Recalls,Close a recall after authorized review,RCL-008;RCL-009,Bearer,DecisionRequest,Recall
+GET,/v1/investigations/cases,listInvestigationCases,Investigations,List investigation cases within the investigator scope,RPT-004;RPT-005;RPT-007,Bearer,,PageGeneric
+POST,/v1/investigations/cases/{caseId}/assign,assignInvestigationCase,Investigations,Assign a case to an authorized investigator,RPT-004;RPT-005,Bearer,ReportAssignment,GenericRecord
+POST,/v1/investigations/cases/{caseId}/evidence-requests,requestInvestigationEvidence,Investigations,Request additional evidence for an investigation,RPT-006;RPT-007,Bearer,EvidenceRequest,GenericRecord
+POST,/v1/investigations/cases/{caseId}/findings,recordInvestigationFinding,Investigations,Record an evidence-backed investigation finding,RPT-006;RPT-008;RPT-009;BR-019,Bearer,FindingCreate,GenericRecord
+POST,/v1/integrations/clients,createIntegrationClient,Integrations,Create a scoped machine-to-machine integration client,IAM-016;CON-003,Bearer,GenericRecord,GenericRecord
+POST,/v1/integrations/webhooks,createWebhookEndpoint,Integrations,Register a signed outbound webhook endpoint,CON-002;CON-004;CON-005,Bearer,WebhookCreate,Webhook
+GET,/v1/integrations/webhooks,listWebhookEndpoints,Integrations,List registered webhook endpoints,CON-005,Bearer,,PageGeneric
+POST,/v1/integrations/webhooks/{webhookId}/rotate-secret,rotateWebhookSecret,Integrations,Rotate a webhook signing secret with a bounded grace period,CON-004;CON-005;AUD-001,Bearer,WebhookSecretRotation,Accepted
+GET,/v1/integrations/webhooks/{webhookId}/deliveries,listWebhookDeliveries,Integrations,Inspect webhook delivery attempts and retry states,CON-005;CON-007,Bearer,,PageGeneric
+POST,/v1/billing/subscriptions,createSubscription,Billing,Subscribe an organization to a configurable plan,BIL-001;BIL-004;BIL-005,Bearer,SubscriptionCreate,SubscriptionResponse
+GET,/v1/billing/subscriptions/current,getCurrentSubscription,Billing,Get current subscription and entitlement state,BIL-001;BIL-005;BIL-006,Bearer,,Subscription
+GET,/v1/billing/usage,getBillableUsage,Billing,Get billable issuance and contracted API usage,BIL-002;BIL-006;BIL-007,Bearer,,PageGeneric
+GET,/v1/billing/invoices,listInvoices,Billing,List invoices visible to finance roles,BIL-003;BIL-006,Bearer,,PageGeneric
+POST,/v1/laboratory/tests,submitLaboratoryTest,Laboratories,Submit a test result within verified laboratory scope,LAB-001;LAB-002;LAB-003;LAB-004;LAB-005;LAB-006;LAB-009,Bearer,LabTestCreate,GenericRecord
+GET,/v1/laboratory/tests,listLaboratoryTests,Laboratories,List test records visible to the caller,LAB-004;LAB-008,Bearer,,PageGeneric
+GET,/v1/products/{productId}/passport,getProductPassport,Product Passport,Get evidence-qualified digital product passport data,PPT-001;PPT-006;PPT-007,Bearer,,GenericRecord
+PUT,/v1/products/{productId}/passport,updateProductPassport,Product Passport,Update product passport claims and evidence,PPT-002;PPT-003;PPT-004;PPT-006;PPT-007,Bearer,PassportUpdate,GenericRecord
+POST,/v1/impact/metrics,createImpactMetric,Impact,Record a methodology- and evidence-backed impact metric,IMPCT-001;IMPCT-003;IMPCT-004;IMPCT-005,Bearer,ImpactMetricCreate,GenericRecord
+GET,/v1/impact/metrics,listImpactMetrics,Impact,List impact metrics at authorized aggregation level,IMPCT-002;IMPCT-006;IMPCT-007,Bearer,,PageGeneric
+GET,/v1/admin/audit-events,searchAuditEvents,Platform Administration,Search integrity-protected audit events,AUD-001;AUD-002;AUD-003;IAM-007,Bearer,,PageGeneric
+GET,/v1/admin/verification-policy,getVerificationPolicy,Platform Administration,Get the active verification decision policy,ADM-005;VER-007;NFR-020,Bearer,,VerificationPolicy
+PUT,/v1/admin/verification-policy,updateVerificationPolicy,Platform Administration,Update decision policy with approval and audit controls,ADM-005;ADM-009;AUD-001,Bearer,VerificationPolicy,VerificationPolicy
+POST,/v1/admin/signing-keys/rotation,requestSigningKeyRotation,Cryptographic Administration,Request a KMS/HSM-controlled signing key rotation,ADM-007;ADM-008;AUD-001,Bearer,GenericRecord,Accepted
+POST,/v1/admin/organizations/{organizationId}/review,reviewOrganization,Platform Administration,Create a controlled onboarding review assignment or decision,ADM-002;ADM-003;WF-001;WF-003,Bearer,DecisionRequest,Accepted
+GET,/v1/manufacturer/dashboard,getManufacturerDashboard,Manufacturer Workspace,"Get manufacturer products, serialization, scan and recall dashboard",MFR-007;MFR-008;MFR-010,Bearer,,GenericRecord
+GET,/v1/manufacturer/distribution-partners,listManufacturerPartners,Manufacturer Workspace,List approved distribution partners for the organization,MFR-008;IAM-002,Bearer,,PageGeneric
+POST,/v1/manufacturer/distribution-partners,createManufacturerPartnerRelationship,Manufacturer Workspace,Create a permitted manufacturer distribution relationship,MFR-008;IAM-002,Bearer,GenericRecord,GenericRecord
+POST,/v1/consumer-reports/{reportId}/manufacturer-response,addManufacturerReportResponse,Consumer Reports,Add a manufacturer response without modifying the original consumer report,MFR-009;RPT-008,Bearer,GenericRecord,GenericRecord
+POST,/v1/import-consignments/{consignmentId}/movement-events,recordConsignmentMovement,Imports,Record authorized import consignment movement,IMP-008;TRC-001;TRC-005,Bearer,TraceEventCreate,TraceEvent
+GET,/v1/import-consignments/{consignmentId}/anomalies,listConsignmentInconsistencies,Imports,"Review flagged importer, manufacturer, batch or document inconsistencies",IMP-009;IMP-004,Bearer,,PageGeneric
+POST,/v1/retail/receipts,recordRetailGoodsReceipt,Retail,Record goods received by an authorized retail location,RTL-004;TRC-001;TRC-004,Bearer,TraceEventCreate,TraceEvent
+POST,/v1/retail/reports,submitRetailSuspiciousStockReport,Retail,"Report suspicious item, supplier or distribution anomaly",RTL-005;RPT-001;RPT-002,Bearer,SuspiciousReportCreate,ReportAcknowledgement
+POST,/v1/market/education-campaigns,createMarketEducationCampaign,Market,Create a market awareness and education activity,MKT-004;EDU-002,Bearer,GenericRecord,GenericRecord
+GET,/v1/regulatory/risk-map,getRegulatoryRiskMap,Regulatory,Get authorized geographic and supply-chain risk information,RGL-005;INT-002;RGL-009,Bearer,,PageGeneric
+POST,/v1/regulatory/report-exports,createRegulatoryEvidenceExport,Regulatory,Create a scoped regulatory report/evidence export,RGL-008;RGL-009;AUD-001,Bearer,GenericRecord,Accepted
+POST,/v1/reports/{reportId}/appeals,submitReportAppeal,Investigations,Submit a review or appeal against a report classification,RPT-009;RPT-007,Bearer,GenericRecord,GenericRecord
+POST,/v1/integrations/epcis/events,ingestEpcisEvents,Integrations,Ingest validated EPCIS-compatible traceability events,CON-006;TRC-008;TRC-005;TRC-009,Bearer,GenericRecord,Accepted
+GET,/v1/admin/operations/health,getPlatformOperationalHealth,Platform Administration,Get operational health and queue/integration indicators,ADM-004;NFR-021,Bearer,,GenericRecord
+GET,/v1/admin/roles,listPlatformRoles,Platform Administration,List configured platform roles and permission catalogue,ADM-001;IAM-001;IAM-007,Bearer,,PageGeneric
+POST,/v1/laboratory/tests/{testId}/nonconformities,raiseLaboratoryNonconformity,Laboratories,Flag a reported non-conformity for authorized review,LAB-007;LAB-008,Bearer,GenericRecord,GenericRecord
+POST,/v1/products/{productId}/passport/lifecycle-events,recordPassportLifecycleEvent,Product Passport,"Record production, distribution, recovery or disposal passport event",PPT-005;PPT-006,Bearer,GenericRecord,GenericRecord
+GET,/v1/notifications,listNotifications,Notifications,List notifications for the authenticated user or organization,NOT-001;NOT-002;NOT-003,Bearer,,PageGeneric
+GET,/v1/organizations/{organizationId}/notification-preferences,getNotificationPreferences,Notifications,Get organization notification channel and template preferences,NOT-002;IAM-002,Bearer,,GenericRecord
+PUT,/v1/organizations/{organizationId}/notification-preferences,updateNotificationPreferences,Notifications,Update organization notification channel preferences,NOT-002;IAM-002;AUD-001,Bearer,GenericRecord,GenericRecord
+GET,/v1/impact/reports,getImpactReports,Impact,Get periodic evidence-backed impact reports,IMPCT-006;IMPCT-007;IMPCT-005,Bearer,,PageGeneric
+POST,/v1/recalls/{recallId}/notifications/retry,retryRecallNotifications,Recalls,Retry failed recall notices using bounded delivery policy,RCL-005;RCL-009;NOT-003,Bearer,GenericRecord,Accepted
+GET,/v1/public/privacy-notice,getPublicPrivacyNotice,Consumer Education,Retrieve the current public privacy notice and lawful-purpose disclosures,PRV-001;PRV-003;PRV-006;PRV-008,Public,,GenericRecord
+GET,/v1/consumer/me/privacy-preferences,getConsumerPrivacyPreferences,Consumer Account,"Get current privacy, consent and optional location preferences",PRV-002;PRV-003;PRV-004;PRV-006;PRV-010,Bearer,,GenericRecord
+POST,/v1/consumer/me/data-requests,createConsumerDataRequest,Consumer Account,"Submit a data access, export, correction or deletion request",PRV-007;PRV-001;PRV-005,Bearer,ConsumerDataRequest,Accepted
+POST,/v1/serialized-items/{itemId}/packaging-security,registerPackagingSecurityFeature,Serialization,Register tamper-evident or concealed packaging security features,SER-013,Bearer,PackagingSecurityRegistration,Accepted
+POST,/v1/serialized-items/{itemId}/nfc-authenticators,enrollNfcAuthenticator,Serialization,Enroll an optional approved NFC authenticator for a serialized item,SER-014,Bearer,NfcAuthenticatorEnrollment,Accepted
+POST,/v1/intelligence/image-comparisons,createPackagingImageComparison,Intelligence,Submit a packaging image for assistive comparison against approved reference imagery,INT-003;INT-004;INT-007,Bearer,VerifyImageRequest,GenericRecord
+POST,/v1/intelligence/models/{modelVersion}/calibration-runs,createRiskModelCalibrationRun,Intelligence,Register a controlled calibration run for a risk model version,INT-006;INT-008,Bearer,GenericRecord,GenericRecord

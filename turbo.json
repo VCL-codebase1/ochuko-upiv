@@ -1,0 +1,32 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "dev": {
+      "cache": false,
+      "persistent": true,
+      "passThroughEnv": [
+        "DATABASE_URL",
+        "PORT",
+        "NODE_ENV",
+        "CORS_ORIGINS",
+        "TRUST_PROXY_HOPS",
+        "EXPO_PUBLIC_API_URL",
+        "OCHUKO_LOCAL_HTTP",
+        "EXPO_OFFLINE",
+        "EXPO_NO_TELEMETRY"
+      ]
+    },
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"],
+      "env": ["EXPO_PUBLIC_API_URL", "OCHUKO_LOCAL_HTTP"],
+      "passThroughEnv": ["EXPO_OFFLINE", "EXPO_NO_TELEMETRY"]
+    },
+    "typecheck": {
+      "dependsOn": ["^typecheck"]
+    },
+    "test:unit": {
+      "cache": false
+    }
+  }
+}
