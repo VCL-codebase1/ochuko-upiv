@@ -101,7 +101,7 @@ jobs:
       - run: pnpm test:security:http
       - name: Scan the running API with ZAP
         run: |
-          docker run --rm --network host -v "$PWD:/zap/wrk:rw" -u "$(id -u):$(id -g)" ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://127.0.0.1:3000/ -r reports/zap.html -J reports/zap.json -I
+          docker run --rm --network host -v "$PWD:/zap/wrk:rw" -e HOME=/tmp -u "$(id -u):$(id -g)" ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://127.0.0.1:3000/ -r reports/zap.html -J reports/zap.json -I
       - name: Retain integration evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
