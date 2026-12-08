@@ -9,7 +9,8 @@
     "ios": "expo run:ios",
     "build": "expo export --platform all",
     "typecheck": "tsc --noEmit",
-    "test:unit": "jest --runInBand"
+    "test:unit": "jest --runInBand",
+    "test:coverage": "jest --runInBand --coverage"
   },
   "dependencies": {
     "@ochuko/api-client": "workspace:*",

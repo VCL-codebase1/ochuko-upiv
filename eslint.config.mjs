@@ -13,6 +13,10 @@ export default tseslint.config(
       '**/android/**',
     ],
   },
+  {
+    files: ['tests/performance/*.js'],
+    languageOptions: { globals: { __ENV: 'readonly' } },
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   { languageOptions: { globals: globals.node } },

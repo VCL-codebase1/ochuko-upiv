@@ -26,7 +26,11 @@
     "api:generate": "pnpm api:bundle && openapi-typescript contracts/dist/openapi.yaml --output packages/api-client/src/generated.ts",
     "api:check-generated": "pnpm api:bundle && openapi-typescript contracts/dist/openapi.yaml --output packages/api-client/src/generated.ts --check",
     "docker:up": "docker compose up -d --wait",
-    "docker:down": "docker compose down"
+    "docker:down": "docker compose down",
+    "test:coverage": "pnpm --filter @ochuko/api test:coverage && pnpm --filter @ochuko/mobile test:coverage",
+    "test:performance:database": "pnpm --filter @ochuko/api test:performance",
+    "test:security:http": "node tests/security/http.mjs",
+    "mobile:budget": "node scripts/ci/bundle-budget.mjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

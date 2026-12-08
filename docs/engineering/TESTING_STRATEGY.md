@@ -27,3 +27,15 @@ CI runs the first four levels for PRs, main and the weekly schedule. Integration
 | Suspicious scan reporting                | Report a synthetic scan as a guest. Verify idempotent intake, privacy minimization and no public access to case evidence.                           |
 
 The backlog starts when the corresponding routes, controlled data, native screens and approved decision policies exist. The supplied foundation Maestro flow covers the available journey only.
+
+## Additional CI gates
+
+The CI workflow runs coverage with minimum global percentages of 70 for statements, lines and functions, and 60 for branches. Reports include untested source files. It also validates GitHub Actions and shell syntax, scans JavaScript/TypeScript with CodeQL security-extended queries, and rejects high/critical CodeQL findings and high/critical container vulnerabilities. Gitleaks and the dependency audit remain required.
+
+Integration CI starts the real foundation API against its isolated database. The HTTP security test verifies security headers, CORS, error redaction and rate limiting. ZAP performs a passive baseline scan against that local API, failing on its FAIL rules and retaining warning reports for review. Protected authenticated routes will need scan coverage as those routes are implemented.
+
+The provisional performance budgets are p95 below 250ms and p99 below 500ms for concurrent missing-route responses, and p95 below 500ms for ten account-free unavailable checks. The latter stays below the production rate limiter. A fixture of 10,000 products verifies indexed tenant-scoped item lookup with database execution below 100ms. These measure the current foundation. Add successful verification, issuance throughput and recall freshness scenarios when those workflows are available. The mobile bundle gate caps each platform’s JavaScript/Hermes bundle total at 3 MiB.
+
+The Native mobile acceptance workflow builds an Android release APK, installs it on an API 35 emulator and executes the Maestro foundation flow against the real local API. Android cold activity startup has a provisional 8-second budget. This measures Android activity launch, with Maestro separately checking the visible screen. An unsigned iOS Simulator Release build verifies Xcode compilation. Store-signed device IPA distribution requires the Apple team’s signing credentials. iOS device E2E and an iOS startup budget remain future extensions.
+
+Native runs use GitHub-hosted Ubuntu and macOS runners on PRs and pushes to dev/main. These jobs consume additional runner time. Reports and native build artifacts expire after 7–14 days. The thresholds are engineering starting points for review in this PR.
