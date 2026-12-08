@@ -1,4 +1,4 @@
-import { checkCode } from './api';
+import { checkCode } from './verification.api';
 
 const baseUrl = 'https://api.example.invalid';
 const signal = new AbortController().signal;

@@ -1,11 +1,11 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { VerificationScreen } from './VerificationScreen';
-import { checkCode } from './api';
-import { apiBaseUrl } from '../../services/config';
+import { VerificationScreen } from './screens/VerificationScreen';
+import { checkCode } from './api/verification.api';
+import { apiBaseUrl } from '../../config/api';
 
-jest.mock('./api');
-jest.mock('../../services/config');
+jest.mock('./api/verification.api');
+jest.mock('../../config/api');
 const check = jest.mocked(checkCode);
 
 function mount() {

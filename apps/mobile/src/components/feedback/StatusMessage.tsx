@@ -1,5 +1,5 @@
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
-import { theme } from '../theme/tokens';
+import { theme } from '../../theme/tokens';
 
 export function StatusMessage({
   title,

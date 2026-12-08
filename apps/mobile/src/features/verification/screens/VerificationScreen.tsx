@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button, ScrollView, StyleSheet, Text, TextInput } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { StatusMessage } from '../../components/StatusMessage';
-import { apiBaseUrl } from '../../services/config';
-import { theme } from '../../theme/tokens';
-import { checkCode, type CheckResult } from './api';
+import { StatusMessage } from '../../../components/feedback/StatusMessage';
+import { apiBaseUrl } from '../../../config/api';
+import { theme } from '../../../theme/tokens';
+import { checkCode, type CheckResult } from '../api/verification.api';
 
 type Status = 'idle' | 'loading' | 'unconfigured' | CheckResult['kind'];
 const labels: Record<
