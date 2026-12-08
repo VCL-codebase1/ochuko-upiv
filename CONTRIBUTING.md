@@ -1,6 +1,6 @@
 # Contributing to Ochuko
 
-Keep `main` production-ready. Create a focused feature branch and open a pull request with test evidence. Review API, data, privacy and deployment impact in the PR. Require CI’s `quality`, `integration` and `security` checks and at least one reviewer through the repository ruleset. Configure these settings after the GitHub remote exists.
+Use `dev` for integration and keep `main` ready for release. Create each short-lived branch from `dev` and open a PR back into `dev` with test evidence. Open release PRs from this repository’s `dev` into `main`. Both branches require approval from engineering lead @micha-tech and passing `quality`, `integration` and `security` checks. Review API, data, privacy and deployment impact in the PR.
 
 Change OpenAPI before changing the wire behavior. Regenerate and commit the API client with the contract. Add a migration for every database schema change. Keep migration history immutable after it has been applied. Use only synthetic fixtures in local development and tests. Keep credentials and private keys in approved secret stores and out of commits, logs and screenshots.
 

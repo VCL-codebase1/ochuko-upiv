@@ -2,7 +2,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, dev]
   workflow_dispatch:
   schedule:
     - cron: '37 5 * * 1'
@@ -27,6 +27,16 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Verify release pull request source
+        if: github.event_name == 'pull_request' && github.base_ref == 'main'
+        env:
+          HEAD_BRANCH: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          if [[ "$HEAD_BRANCH" != dev || "$HEAD_REPO" != "$GITHUB_REPOSITORY" ]]; then
+            echo 'Open release pull requests from this repository’s dev branch.'
+            exit 1
+          fi
       - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:

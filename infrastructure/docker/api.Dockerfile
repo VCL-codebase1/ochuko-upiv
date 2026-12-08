@@ -11,7 +11,7 @@ COPY packages/api-client/ packages/api-client/
 COPY packages/tooling/ packages/tooling/
 RUN pnpm --filter @ochuko/api... install --frozen-lockfile --offline \
     && pnpm --filter @ochuko/api build \
-    && pnpm --filter @ochuko/api deploy --legacy --prod --offline /runtime
+    && pnpm --filter @ochuko/api deploy --legacy --prod /runtime
 
 FROM node:24.23.0-bookworm-slim
 ENV NODE_ENV=production PORT=3000
