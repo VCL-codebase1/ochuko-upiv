@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 mkdir -p reports/maestro
+bash scripts/ci/start-api.sh
+trap 'adb logcat -d > reports/android-logcat.txt 2>&1; kill "$(cat reports/api.pid)" 2>/dev/null || true' EXIT
+adb reverse tcp:3000 tcp:3000
 adb install -r apps/mobile/android/app/build/outputs/apk/release/app-release.apk
 adb shell am force-stop com.ochuko.upiv
 adb shell am start -W -n com.ochuko.upiv/.MainActivity > reports/android-startup.txt

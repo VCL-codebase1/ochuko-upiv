@@ -16,7 +16,7 @@ jobs:
     env:
       CI: '1'
       EXPO_NO_TELEMETRY: '1'
-      EXPO_PUBLIC_API_URL: http://10.0.2.2:3000
+      EXPO_PUBLIC_API_URL: http://127.0.0.1:3000
       OCHUKO_LOCAL_HTTP: '1'
       EXPO_PUBLIC_LOCAL_HTTP: '1'
       MAESTRO_CLI_NO_ANALYTICS: '1'
@@ -36,7 +36,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: cp apps/api/.env.example apps/api/.env
       - run: docker compose up -d --wait test-db && pnpm db:migrate --test
-      - run: pnpm --filter @ochuko/api build && bash scripts/ci/start-api.sh
+      - run: pnpm --filter @ochuko/api build
       - name: Generate and compile Android release APK
         run: |
           pnpm --filter @ochuko/mobile exec expo prebuild --platform android --no-install
