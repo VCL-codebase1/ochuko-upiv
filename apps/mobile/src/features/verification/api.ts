@@ -27,7 +27,6 @@ export async function checkCode(
   try {
     const { response, data } = await client.GET('/v1/public/verify/{code}', {
       params: { path: { code } },
-      cache: 'no-store',
       signal,
     });
     if (response.status === 429) return { kind: 'limited' };
