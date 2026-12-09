@@ -28,6 +28,9 @@ it('encodes an anonymous code lookup and parses a completed negative outcome', a
   if (!(request instanceof Request)) throw new Error('Expected a Request');
   expect(request.url).toBe(baseUrl + '/v1/public/verify/code%2Fa');
   expect(request.headers.has('Authorization')).toBe(false);
+  // React Native's fetch polyfill adds an undeclared _ query for no-store.
+  // The API's Cache-Control header controls caching without mutating the URL.
+  expect(request.cache).toBe('default');
 });
 
 it.each([
