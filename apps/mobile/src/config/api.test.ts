@@ -1,4 +1,4 @@
-import { apiBaseUrl } from './config';
+import { apiBaseUrl } from './api';
 
 it('accepts an HTTPS origin and a local HTTP origin in development', () => {
   expect(apiBaseUrl('https://api.example.invalid')).toBe(
