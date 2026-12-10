@@ -20,6 +20,8 @@ pnpm db:migrate --test
 pnpm dev
 ```
 
+Once NestJS is running, open [Swagger UI](http://localhost:3000/docs) to view the contract and test implemented routes.
+
 For Android, set the mobile URL to `http://10.0.2.2:3000`. For iOS Simulator, retain `http://127.0.0.1:3000`. See the local guide for native builds and phones. In another terminal, run `pnpm test`, `pnpm api:lint` and `pnpm api:check-generated`.
 
 - `apps/api` contains the modular monolith and its HTTP and database tests.
