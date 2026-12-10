@@ -35,3 +35,11 @@ curl -i http://127.0.0.1:3000/v1/public/verify/local-fixture
 ```
 
 Expect HTTP 503, `Content-Type: application/problem+json` and the `verification_unavailable` code. The mobile screen should display “Verification temporarily unavailable”. A connection error indicates that the selected device cannot reach the configured host or that the API did not start. Mobile uses an eight-second timeout and gives the user a retry path via the same Verify button.
+
+## Explore the API with Swagger UI
+
+Start NestJS using `pnpm --filter @ochuko/api dev`, then open [http://localhost:3000/docs](http://localhost:3000/docs). The development environment serves Swagger UI and the maintained contract at `/docs/openapi.json`. Try it out targets the API origin you opened, including a custom local port.
+
+Expand `GET /v1/public/verify/{code}`, choose Try it out, enter `local-fixture` as the code and select Execute. Expect the documented 503 Problem response while the foundation lacks authoritative verification data. Swagger displays the full draft inventory. Routes that have not been implemented can return 404. For implemented protected operations, use Authorize to supply a local development bearer token.
+
+The documentation reads `contracts/openapi/openapi.yaml` when the API starts. Restart NestJS after editing the contract. The served development copy uses a relative server URL so requests reach localhost instead of the placeholder hosts. The maintained contract file stays the source of truth. Documentation routes are enabled only with `NODE_ENV=development`.
