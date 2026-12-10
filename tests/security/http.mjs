@@ -1,0 +1,39 @@
+import assert from 'node:assert/strict';
+
+const base = process.env.BASE_URL ?? 'http://127.0.0.1:3000';
+const code = 'ci-sensitive-fixture';
+const response = await fetch(base + '/v1/public/verify/' + code, {
+  headers: { Origin: 'https://untrusted.example.invalid' },
+});
+assert.equal(response.status, 503);
+assert.match(
+  response.headers.get('content-type'),
+  /^application\/problem\+json/,
+);
+assert.equal(response.headers.get('cache-control'), 'no-store');
+assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
+assert.equal(response.headers.get('x-frame-options'), 'SAMEORIGIN');
+assert.equal(response.headers.get('x-powered-by'), null);
+assert.equal(response.headers.get('access-control-allow-origin'), null);
+assert.ok(response.headers.get('content-security-policy'));
+const body = await response.text();
+assert.equal(body.includes(code), false);
+assert.equal(body.includes('postgres'), false);
+assert.equal(body.includes('stack'), false);
+assert.equal(
+  JSON.parse(body).correlationId,
+  response.headers.get('x-correlation-id'),
+);
+for (let attempt = 0; attempt < 30; attempt++) {
+  const result = await fetch(base + '/v1/public/verify/' + code);
+  if (result.status === 429) {
+    assert.ok(Number(result.headers.get('retry-after')) > 0);
+    assert.equal((await result.json()).code, 'rate_limited');
+    console.log(
+      'HTTP security headers, CORS, redaction and rate limiting passed',
+    );
+    process.exit(0);
+  }
+  assert.equal(result.status, 503);
+}
+throw new Error('Rate limiter did not reject repeated public requests');

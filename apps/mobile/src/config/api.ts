@@ -5,9 +5,15 @@ export function apiBaseUrl(
 
   try {
     const url = new URL(raw);
+    const localTestHttp =
+      process.env.EXPO_PUBLIC_LOCAL_HTTP === '1' &&
+      ['localhost', '127.0.0.1', '10.0.2.2'].includes(url.hostname);
     if (
       url.protocol !== 'https:' &&
-      !(typeof __DEV__ !== 'undefined' && __DEV__ && url.protocol === 'http:')
+      !(
+        ((typeof __DEV__ !== 'undefined' && __DEV__) || localTestHttp) &&
+        url.protocol === 'http:'
+      )
     ) {
       return undefined;
     }
