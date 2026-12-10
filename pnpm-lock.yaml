@@ -120,12 +120,18 @@ importers:
       '@react-navigation/native-stack':
         specifier: ^7.8.0
         version: 7.21.2(@react-navigation/native@7.5.3(react-native@0.83.10(@babel/core@7.29.17)(@types/react@19.2.18)(react@19.2.0))(react@19.2.0))(react-native-safe-area-context@5.6.2(react-native@0.83.10(@babel/core@7.29.17)(@types/react@19.2.18)(react@19.2.0))(react@19.2.0))(react-native-screens@4.23.0(react-native@0.83.10(@babel/core@7.29.17)(@types/react@19.2.18)(react@19.2.0))(react@19.2.0))(react-native@0.83.10(@babel/core@7.29.17)(@types/react@19.2.18)(react@19.2.0))(react@19.2.0)
+      '@tanstack/react-query':
+        specifier: 5.108.6
+        version: 5.108.6(@types/react@19.2.18)(react@19.2.0)
       expo:
         specifier: 55.0.32
         version: 55.0.32(@babel/core@7.29.17)(@expo/dom-webview@55.0.6)(react-dom@19.2.0(react@19.2.0))(react-native@0.83.10(@babel/core@7.29.17)(@types/react@19.2.18)(react@19.2.0))(react@19.2.0)(typescript@5.9.3)
       expo-build-properties:
         specifier: ~55.0.0
         version: 55.0.18(expo@55.0.32)
+      expo-network:
+        specifier: ~55.0.18
+        version: 55.0.18(expo@55.0.32)(react@19.2.0)
       expo-secure-store:
         specifier: ~55.0.18
         version: 55.0.18(expo@55.0.32)
@@ -147,7 +153,7 @@ importers:
     devDependencies:
       '@testing-library/react-native':
         specifier: 13.3.3
-        version: 13.3.3(jest@29.7.0)(react-native@0.83.10(@babel/core@7.29.17)(@types/react@19.2.18)(react@19.2.0))(react-test-renderer@19.2.0(react@19.2.0))(react@19.2.0)
+        version: 13.3.3(jest@29.7.0(@types/node@24.10.1))(react-native@0.83.10(@babel/core@7.29.17)(@types/react@19.2.18)(react@19.2.0))(react-test-renderer@19.2.0(react@19.2.0))(react@19.2.0)
       '@types/jest':
         specifier: 29.5.14
         version: 29.5.14
@@ -159,7 +165,7 @@ importers:
         version: 29.7.0(@types/node@24.10.1)
       jest-expo:
         specifier: ~55.0.0
-        version: 55.0.22(@babel/core@7.29.17)(expo@55.0.32)(jest@29.7.0)(react-native@0.83.10(@babel/core@7.29.17)(@types/react@19.2.18)(react@19.2.0))(react@19.2.0)(typescript@5.9.3)
+        version: 55.0.22(@babel/core@7.29.17)(expo@55.0.32)(jest@29.7.0(@types/node@24.10.1))(react-native@0.83.10(@babel/core@7.29.17)(@types/react@19.2.18)(react@19.2.0))(react@19.2.0)(typescript@5.9.3)
       react-test-renderer:
         specifier: 19.2.0
         version: 19.2.0(react@19.2.0)
@@ -1428,6 +1434,18 @@ packages:
   '@sinonjs/fake-timers@10.3.0':
     resolution: {integrity: sha512-V4BG07kuYSUkTCSBHG8G8TNhM+F19jXFWnQtzj+we8DrkpSBCee9Z3Ms8yiGer/dlmhe35/Xdgyo3/0rQKg7YA==}
 
+  '@tanstack/query-core@5.108.6':
+    resolution: {integrity: sha512-HvF8gQzWHTd3rSQcY/0wa11qeeCXSd5AOiqzJGiE6tSnA81Y61/aEgt9j94FcBPscMNof+ViDnWPBCOOrxW2fw==}
+
+  '@tanstack/react-query@5.108.6':
+    resolution: {integrity: sha512-kPEd8Vx2KoF80G7PhIdTJ3FHGGLtg9lUgIH4E92HlxCCIit8sa3GuKejEo4V2jezU7ebv3rmRuKMinAYXz+jPA==}
+    peerDependencies:
+      '@types/react': ^18 || ^19
+      react: ^18 || ^19
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+
   '@testing-library/react-native@13.3.3':
     resolution: {integrity: sha512-k6Mjsd9dbZgvY4Bl7P1NIpePQNi+dfYtlJ5voi9KQlynxSyQkfOgJmYGCYmw/aSgH/rUcFvG8u5gd4npzgRDyg==}
     engines: {node: '>=18'}
@@ -2554,6 +2572,12 @@ packages:
     peerDependenciesMeta:
       react-native-worklets:
         optional: true
+
+  expo-network@55.0.18:
+    resolution: {integrity: sha512-zHKgRbTbPAN/TYbnV4r2DGlTvq5DG26n/N0S/MF41i3S/kcU6fad/YNgdkixmXt2JFNOCfT3OnouV2q7OyYAWg==}
+    peerDependencies:
+      expo: '*'
+      react: '*'
 
   expo-secure-store@55.0.18:
     resolution: {integrity: sha512-shKZYQf7/KA45Z3oEIXUkXdrfRNFxsc+fJC182bbpuKqS4nLPZslsJUqruQ937Zkkbev126N/QJv+zmd6FpZjA==}
@@ -6558,7 +6582,16 @@ snapshots:
     dependencies:
       '@sinonjs/commons': 3.0.1
 
-  '@testing-library/react-native@13.3.3(jest@29.7.0)(react-native@0.83.10(@babel/core@7.29.17)(@types/react@19.2.18)(react@19.2.0))(react-test-renderer@19.2.0(react@19.2.0))(react@19.2.0)':
+  '@tanstack/query-core@5.108.6': {}
+
+  '@tanstack/react-query@5.108.6(@types/react@19.2.18)(react@19.2.0)':
+    dependencies:
+      '@tanstack/query-core': 5.108.6
+      react: 19.2.0
+    optionalDependencies:
+      '@types/react': 19.2.18
+
+  '@testing-library/react-native@13.3.3(jest@29.7.0(@types/node@24.10.1))(react-native@0.83.10(@babel/core@7.29.17)(@types/react@19.2.18)(react@19.2.0))(react-test-renderer@19.2.0(react@19.2.0))(react@19.2.0)':
     dependencies:
       jest-matcher-utils: 30.5.2
       picocolors: 1.1.1
@@ -7813,6 +7846,11 @@ snapshots:
       react: 19.2.0
       react-native: 0.83.10(@babel/core@7.29.17)(@types/react@19.2.18)(react@19.2.0)
 
+  expo-network@55.0.18(expo@55.0.32)(react@19.2.0):
+    dependencies:
+      expo: 55.0.32(@babel/core@7.29.17)(@expo/dom-webview@55.0.6)(react-dom@19.2.0(react@19.2.0))(react-native@0.83.10(@babel/core@7.29.17)(@types/react@19.2.18)(react@19.2.0))(react@19.2.0)(typescript@5.9.3)
+      react: 19.2.0
+
   expo-secure-store@55.0.18(expo@55.0.32):
     dependencies:
       expo: 55.0.32(@babel/core@7.29.17)(@expo/dom-webview@55.0.6)(react-dom@19.2.0(react@19.2.0))(react-native@0.83.10(@babel/core@7.29.17)(@types/react@19.2.18)(react@19.2.0))(react@19.2.0)(typescript@5.9.3)
@@ -8442,7 +8480,7 @@ snapshots:
       jest-mock: 29.7.0
       jest-util: 29.7.0
 
-  jest-expo@55.0.22(@babel/core@7.29.17)(expo@55.0.32)(jest@29.7.0)(react-native@0.83.10(@babel/core@7.29.17)(@types/react@19.2.18)(react@19.2.0))(react@19.2.0)(typescript@5.9.3):
+  jest-expo@55.0.22(@babel/core@7.29.17)(expo@55.0.32)(jest@29.7.0(@types/node@24.10.1))(react-native@0.83.10(@babel/core@7.29.17)(@types/react@19.2.18)(react@19.2.0))(react@19.2.0)(typescript@5.9.3):
     dependencies:
       '@expo/config': 55.0.21(typescript@5.9.3)
       '@expo/json-file': 10.2.0
@@ -8453,7 +8491,7 @@ snapshots:
       jest-environment-jsdom: 29.7.0
       jest-snapshot: 29.7.0
       jest-watch-select-projects: 2.0.0
-      jest-watch-typeahead: 2.2.1(jest@29.7.0)
+      jest-watch-typeahead: 2.2.1(jest@29.7.0(@types/node@24.10.1))
       json5: 2.2.3
       lodash: 4.18.1
       react-native: 0.83.10(@babel/core@7.29.17)(@types/react@19.2.18)(react@19.2.0)
@@ -8652,7 +8690,7 @@ snapshots:
       chalk: 3.0.0
       prompts: 2.4.2
 
-  jest-watch-typeahead@2.2.1(jest@29.7.0):
+  jest-watch-typeahead@2.2.1(jest@29.7.0(@types/node@24.10.1)):
     dependencies:
       ansi-escapes: 6.2.1
       chalk: 4.1.2
