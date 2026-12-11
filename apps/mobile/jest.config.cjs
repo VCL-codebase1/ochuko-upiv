@@ -7,6 +7,6 @@ module.exports = {
     global: { statements: 70, branches: 60, functions: 70, lines: 70 },
   },
   transformIgnorePatterns: [
-    'node_modules/(?!(?:\\.pnpm/)?(?:(?:@react-native|@react-navigation|@expo)(?:/|\\+)|(?:react-native|expo|jest-expo)(?:/|@|-)))',
+    'node_modules/(?!(?:\\.pnpm/[^/]+/node_modules/)?(?:(?:@react-native|@react-navigation|@expo)(?:/|\\+)|(?:react-native|expo|jest-expo)(?:/|@|-)))',
   ],
 };
