@@ -27,7 +27,9 @@ function attachLifecycle(): () => void {
   const appStateSubscription = AppState.addEventListener('change', (state) => {
     focusManager.setFocused(focusFromAppState(state));
   });
-  focusManager.setFocused(focusFromAppState(AppState.currentState));
+  focusManager.setFocused(
+    focusFromAppState(AppState.currentState as AppStateStatus | null),
+  );
 
   const networkSubscription = Network.addNetworkStateListener((state) => {
     receivedNetworkEvent = true;
