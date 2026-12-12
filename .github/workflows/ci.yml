@@ -129,7 +129,7 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm audit --audit-level high
+      - run: pnpm audit --audit-level moderate
       - name: Scan tracked files and Git history for secrets
         run: |
           tool_dir="$(mktemp -d)"
