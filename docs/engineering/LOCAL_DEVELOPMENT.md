@@ -35,3 +35,7 @@ curl -i http://127.0.0.1:3000/v1/public/verify/local-fixture
 ```
 
 Expect HTTP 503, `Content-Type: application/problem+json` and the `verification_unavailable` code. The mobile screen should display “Verification temporarily unavailable”. A connection error indicates that the selected device cannot reach the configured host or that the API did not start. Mobile uses an eight-second timeout and gives the user a retry path via the same Verify button.
+
+## Database queries with Drizzle
+
+Install the pinned ORM through pnpm install --frozen-lockfile. Run the existing pnpm db:migrate and pnpm db:migrate --test commands, then pnpm test:integration. The integration suite verifies typed mappings and tenant isolation on the isolated PostgreSQL service. Edit SQL migrations and TypeScript mappings together for a schema change. See the [database guide](../database/DATABASE_GUIDE.md) and [Drizzle decision](../decisions/0002-drizzle-persistence.md) for transaction examples and security boundaries.

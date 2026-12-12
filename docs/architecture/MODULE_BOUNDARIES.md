@@ -14,3 +14,5 @@
 | Platform                                 | Audit, consent, idempotency, notifications and operations                                           | Audit serialization helper, config, logs and private process probe                          |
 
 As each boundary is implemented, put transport controllers and DTO validation at the edge of that module. Application services coordinate use cases and transaction boundaries. Domain logic owns explicit transitions. Repositories use only their module’s data, with named service interfaces for cross-module access. Keep transaction-scoped privileges and audit writes alongside the mutation. Use minor units or exact decimal for money.
+
+Repository methods receive a DatabaseSession from the use case transaction. Use Database.tenantTransaction after membership and permission checks for organization-scoped work. All cooperating repositories must use that session. The first Drizzle mappings cover organizations, product categories and products. Introduce other mappings with their domain implementation and database tests.
