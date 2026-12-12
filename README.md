@@ -1,6 +1,6 @@
 # Ochuko-UPIV
 
-Ochuko is a product authentication, traceability and consumer protection platform. This repository contains the React Native app, NestJS API, draft OpenAPI contract, PostgreSQL schema and deployment tooling. The current public verification screen accepts a code without an account. The API returns verification unavailable until authoritative records and the signing profile are integrated.
+Ochuko is a product authentication, traceability and consumer protection platform. This repository contains the React Native app, NestJS API, draft OpenAPI contract, PostgreSQL schema, Drizzle ORM query mappings and deployment tooling. The current public verification screen accepts a code without an account. The API returns verification unavailable until authoritative records and the signing profile are integrated.
 
 ## Quick start
 
