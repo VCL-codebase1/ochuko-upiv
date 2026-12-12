@@ -6,7 +6,11 @@ import { sql } from 'drizzle-orm';
 import { z } from 'zod';
 import * as schema from './schema';
 
-export type DatabaseSession = NodePgDatabase<typeof schema>;
+// The provider owns BEGIN/COMMIT/ROLLBACK for this checked-out connection.
+export type DatabaseSession = Omit<
+  NodePgDatabase<typeof schema>,
+  'transaction'
+>;
 
 @Injectable()
 export class Database implements OnModuleDestroy {
