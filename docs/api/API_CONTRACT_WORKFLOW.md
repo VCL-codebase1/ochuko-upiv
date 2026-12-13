@@ -6,10 +6,14 @@ Edit `contracts/openapi/openapi.yaml`. It is the maintained OpenAPI 3.1.1 wire d
 pnpm api:lint
 pnpm api:bundle
 pnpm api:generate
+pnpm api:register
 pnpm api:check-generated
+pnpm api:check-register
 pnpm api:diff
 pnpm test:contract
 ```
+
+`contracts/openapi/reference/endpoint-register.csv` is generated from the maintained OpenAPI contract. Run `pnpm api:register` after contract edits and commit the resulting CSV. CI runs `pnpm api:check-register` without changing files and rejects missing, extra or changed rows. It checks all nine columns: method, path, operation ID, tags, summary, deduplicated SRD references, authentication, request schema references and successful response schema references. Multiple values use semicolons; inline schemas are labeled `(inline)`. The register describes the contract inventory, not implementation status. Change payload designs in OpenAPI first, then regenerate the register and client types.
 
 Install oasdiff 1.42.0 from its [official releases](https://github.com/oasdiff/oasdiff/releases/tag/v1.42.0). Locally `pnpm api:diff` compares against the supplied draft snapshot. Pass an alternate baseline path as the first argument. CI compares to the target branch’s active contract for an existing API. Breaking changes block CI. Obtain an explicit CTO/API owner decision and introduce the new wire version alongside the supported version, or handle a deliberately approved baseline transition through the repository owners and protected ruleset.
 
