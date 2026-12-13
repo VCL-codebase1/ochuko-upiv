@@ -17,10 +17,17 @@ export const options = {
       iterations: 10,
       exec: 'verification',
     },
+    education: {
+      executor: 'shared-iterations',
+      vus: 1,
+      iterations: 10,
+      exec: 'education',
+    },
   },
   thresholds: {
     'http_req_duration{scenario:routing}': ['p(95)<250', 'p(99)<500'],
     'http_req_duration{scenario:verification}': ['p(95)<500'],
+    'http_req_duration{scenario:education}': ['p(95)<500'],
     unexpected_responses: ['count==0'],
     checks: ['rate==1'],
   },
@@ -43,4 +50,16 @@ export function verification() {
     503,
     'verification_unavailable',
   );
+}
+
+export function education() {
+  const response = http.get(base + '/v1/public/education?locale=en');
+  const valid = check(response, {
+    'education collection succeeds': (result) => result.status === 200,
+    'education collection is bounded': (result) =>
+      Array.isArray(result.json('items')) &&
+      result.json('items').length <= 4 &&
+      result.json('page.hasMore') === false,
+  });
+  failures.add(valid ? 0 : 1);
 }

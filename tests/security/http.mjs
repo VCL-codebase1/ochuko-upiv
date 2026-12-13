@@ -1,6 +1,18 @@
 import assert from 'node:assert/strict';
 
 const base = process.env.BASE_URL ?? 'http://127.0.0.1:3000';
+const education = await fetch(base + '/v1/public/education?locale=en', {
+  headers: { Origin: 'https://untrusted.example.invalid' },
+});
+assert.equal(education.status, 200);
+assert.equal(education.headers.get('cache-control'), 'no-store');
+assert.equal(education.headers.get('x-content-type-options'), 'nosniff');
+assert.equal(education.headers.get('access-control-allow-origin'), null);
+assert.ok(education.headers.get('x-correlation-id'));
+const educationBody = await education.json();
+assert.ok(Array.isArray(educationBody.items));
+assert.ok(educationBody.items.length <= 4);
+assert.equal(educationBody.page.hasMore, false);
 const code = 'ci-sensitive-fixture';
 const response = await fetch(base + '/v1/public/verify/' + code, {
   headers: { Origin: 'https://untrusted.example.invalid' },
