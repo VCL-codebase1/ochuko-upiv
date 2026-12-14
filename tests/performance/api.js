@@ -23,11 +23,18 @@ export const options = {
       iterations: 10,
       exec: 'education',
     },
+    privacy: {
+      executor: 'shared-iterations',
+      vus: 1,
+      iterations: 10,
+      exec: 'privacy',
+    },
   },
   thresholds: {
     'http_req_duration{scenario:routing}': ['p(95)<250', 'p(99)<500'],
     'http_req_duration{scenario:verification}': ['p(95)<500'],
     'http_req_duration{scenario:education}': ['p(95)<500'],
+    'http_req_duration{scenario:privacy}': ['p(95)<500'],
     unexpected_responses: ['count==0'],
     checks: ['rate==1'],
   },
@@ -62,4 +69,13 @@ export function education() {
       result.json('page.hasMore') === false,
   });
   failures.add(valid ? 0 : 1);
+}
+
+export function privacy() {
+  // No unapproved legal copy is seeded into the running CI database.
+  observe(
+    http.get(base + '/v1/public/privacy-notice?locale=en'),
+    404,
+    'not_found',
+  );
 }
