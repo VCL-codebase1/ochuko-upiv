@@ -16,7 +16,9 @@ const granted: string[] = [];
 let owner: Client;
 let database: Database;
 const spec = parse(
-  readFileSync(resolve('../../contracts/dist/openapi.yaml'), 'utf8'),
+  readFileSync(resolve('../../contracts/openapi/openapi.yaml'), 'utf8'),
+  // The trusted maintained spec reuses response aliases across 119 operations.
+  { maxAliasCount: 10000 },
 );
 const ajv = new Ajv2020({ validateFormats: false, strict: false });
 ajv.addSchema(spec, 'https://product-db.invalid/contract');
