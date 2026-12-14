@@ -25,14 +25,14 @@ module.exports = {
         },
       },
     ],
-   [
-  'expo-splash-screen',
-  {
-    backgroundColor: '#154578',
-    image: './assets/splash/splash-opening.png',
-    imageWidth: 200,
-    resizeMode: 'contain',
-  },
-],
+    [
+      'expo-splash-screen',
+      {
+        backgroundColor: '#154578',
+        image: './assets/splash/splash-opening.png',
+        imageWidth: 200,
+        resizeMode: 'contain',
+      },
+    ],
   ],
 };

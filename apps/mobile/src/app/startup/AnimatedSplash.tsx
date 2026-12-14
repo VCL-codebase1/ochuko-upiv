@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from 'react';
 import { Image } from 'expo-image';
 
@@ -34,22 +33,15 @@ export function AnimatedSplash({
   onReady,
   onError,
 }: AnimatedSplashProps) {
-  const [animationDisplayed, setAnimationDisplayed] =
-    useState(false);
+  const [animationDisplayed, setAnimationDisplayed] = useState(false);
 
-  const [eyeFinished, setEyeFinished] =
-    useState(false);
+  const [eyeFinished, setEyeFinished] = useState(false);
 
-  const [finalFrameReady, setFinalFrameReady] =
-    useState(false);
+  const [finalFrameReady, setFinalFrameReady] = useState(false);
 
-  const titleProgress = useRef(
-    new Animated.Value(0),
-  ).current;
+  const titleProgress = useRef(new Animated.Value(0)).current;
 
-  const subtitleProgress = useRef(
-    new Animated.Value(0),
-  ).current;
+  const subtitleProgress = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
     if (phase !== 'playing' || !animationDisplayed) {
@@ -81,12 +73,7 @@ export function AnimatedSplash({
       clearTimeout(timer);
       reveal.stop();
     };
-  }, [
-    phase,
-    animationDisplayed,
-    titleProgress,
-    subtitleProgress,
-  ]);
+  }, [phase, animationDisplayed, titleProgress, subtitleProgress]);
 
   const source =
     phase === 'opening'
@@ -95,54 +82,40 @@ export function AnimatedSplash({
         ? finalFrame
         : animation;
 
-  const showFinalEye =
-    phase === 'final' || eyeFinished;
+  const showFinalEye = phase === 'final' || eyeFinished;
 
-  const showFinalImage =
-    showFinalEye && finalFrameReady;
+  const showFinalImage = showFinalEye && finalFrameReady;
 
-  const titleTranslateY =
-    titleProgress.interpolate({
-      inputRange: [0, 1],
-      outputRange: [24, 0],
-    });
+  const titleTranslateY = titleProgress.interpolate({
+    inputRange: [0, 1],
+    outputRange: [24, 0],
+  });
 
-  const subtitleTranslateY =
-    subtitleProgress.interpolate({
-      inputRange: [0, 1],
-      outputRange: [16, 0],
-    });
+  const subtitleTranslateY = subtitleProgress.interpolate({
+    inputRange: [0, 1],
+    outputRange: [16, 0],
+  });
 
   const showStaticBrand = phase === 'final';
 
   return (
     <View style={styles.container}>
       <View style={styles.logoContainer}>
-
         {/* Animated eye layer */}
 
         <Image
           key={phase}
           source={source}
-          style={[
-            styles.image,
-            showFinalImage && styles.hiddenImage,
-          ]}
+          style={[styles.image, showFinalImage && styles.hiddenImage]}
           contentFit="contain"
-          autoplay={
-            phase === 'playing' && !eyeFinished
-          }
+          autoplay={phase === 'playing' && !eyeFinished}
           transition={0}
           onDisplay={() => {
             if (phase === 'opening') {
               onReady();
             }
 
-            if (
-              phase === 'playing' &&
-              !eyeFinished &&
-              !animationDisplayed
-            ) {
+            if (phase === 'playing' && !eyeFinished && !animationDisplayed) {
               setAnimationDisplayed(true);
               onReady();
             }
@@ -180,14 +153,10 @@ export function AnimatedSplash({
               style={[
                 styles.title,
                 {
-                  opacity: showStaticBrand
-                    ? 1
-                    : titleProgress,
+                  opacity: showStaticBrand ? 1 : titleProgress,
                   transform: [
                     {
-                      translateY: showStaticBrand
-                        ? 0
-                        : titleTranslateY,
+                      translateY: showStaticBrand ? 0 : titleTranslateY,
                     },
                   ],
                 },
@@ -202,14 +171,10 @@ export function AnimatedSplash({
               style={[
                 styles.subtitle,
                 {
-                  opacity: showStaticBrand
-                    ? 1
-                    : subtitleProgress,
+                  opacity: showStaticBrand ? 1 : subtitleProgress,
                   transform: [
                     {
-                      translateY: showStaticBrand
-                        ? 0
-                        : subtitleTranslateY,
+                      translateY: showStaticBrand ? 0 : subtitleTranslateY,
                     },
                   ],
                 },
@@ -253,12 +218,12 @@ const styles = StyleSheet.create({
     opacity: 0,
   },
 
- brandContainer: {
-  width: 280,
-  alignItems: 'center',
-  justifyContent: 'center',
-  marginTop: 12,
-},
+  brandContainer: {
+    width: 280,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 12,
+  },
 
   titleMask: {
     overflow: 'hidden',
