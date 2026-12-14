@@ -1,6 +1,16 @@
 import { Inject, Injectable, Module, OnModuleDestroy } from '@nestjs/common';
 import { Pool, type PoolClient } from 'pg';
 import { CONFIG, type Config } from '../config/config';
+import { drizzle, type NodePgDatabase } from 'drizzle-orm/node-postgres';
+import { sql } from 'drizzle-orm';
+import { z } from 'zod';
+import * as schema from './schema';
+
+// The provider owns BEGIN/COMMIT/ROLLBACK for this checked-out connection.
+export type DatabaseSession = Omit<
+  NodePgDatabase<typeof schema>,
+  'transaction'
+>;
 
 @Injectable()
 export class Database implements OnModuleDestroy {
@@ -20,8 +30,8 @@ export class Database implements OnModuleDestroy {
 
   async assertReady(): Promise<void> {
     const result = await this.pool.query<{ ready: boolean }>(`
-      SELECT count(*) = 2 AS ready FROM ochuko_migrations.applied
-      WHERE name IN ('001_initial_schema.sql', '002_foundation_rls.sql')
+      SELECT count(*) = 8 AS ready FROM ochuko_migrations.applied
+      WHERE name IN ('001_initial_schema.sql', '002_foundation_rls.sql', '003_consumer_education.sql', '004_privacy_notices.sql', '005_public_safety_alerts.sql', '006_product_list_preparation.sql', '007_batch_list_preparation.sql', '008_organization_profile_preparation.sql')
         AND current_user = 'ochuko_app'
         AND EXISTS (
           SELECT 1 FROM pg_roles WHERE rolname = current_user
@@ -50,6 +60,30 @@ export class Database implements OnModuleDestroy {
     } finally {
       client.release(discard);
     }
+  }
+
+  /** The existing transaction owns connection release, commit and rollback. */
+  async drizzleTransaction<T>(
+    work: (session: DatabaseSession) => Promise<T>,
+  ): Promise<T> {
+    return this.transaction((client) => work(drizzle(client, { schema })));
+  }
+
+  /**
+   * Call only after authenticating and authorizing server-side membership.
+   * organizationId must come from that verified membership.
+   */
+  async tenantTransaction<T>(
+    organizationId: string,
+    work: (session: DatabaseSession) => Promise<T>,
+  ): Promise<T> {
+    z.uuid().parse(organizationId);
+    return this.drizzleTransaction(async (session) => {
+      await session.execute(
+        sql`select set_config('app.current_organization_id', ${organizationId}, true)`,
+      );
+      return work(session);
+    });
   }
 
   async onModuleDestroy(): Promise<void> {

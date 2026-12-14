@@ -1,0 +1,23 @@
+# BE-2 Sprint 1: product detail read-layer preparation
+
+Target: `getProduct`, `GET /v1/products/{productId}`. Delivery status: **authentication integration pending**. This change adds an internal point-read query, reuses Product mapping/projection from the list preparation, and adds contract/PostgreSQL/RLS/performance tests. It adds no controller, AppModule registration, production grants or migration. The HTTP route remains unmounted; no successful authenticated endpoint delivery is claimed. PR #12's post-merge dev gate was verified green before starting this preparation.
+
+## Contract and query semantics
+
+The maintained operation is bearer-protected and describes the product master plus its current approved version. `getProduct(session, productId)` takes an existing authorized transaction session, not a request-supplied organization ID. Identity/session/membership/permission resolution and verified scope selection remain BE-1 integration tasks. Product identities are validated as UUID resource IDs before query construction; the path schema is currently a draft string and the documented 400 remains the future malformed-identity transport response.
+
+The query joins exactly products.current_version to product_versions.version_number, requires version status approved, and checks effective_from <= transaction time and effective_until > transaction time. NULL bounds are treated as open-ended. It does not choose the highest version number or silently fall back to an older/newer approved version. A missing, foreign, unapproved, not-yet-effective or elapsed current version yields undefined, which the eventual controller must map to the documented generic 404 without revealing tenant existence or workflow state. BE-1's controlled approval workflow must keep the current-version pointer and effective metadata coherent; review this read policy before enabling the route.
+
+Only the version is filtered for approval. The returned Product status remains the master lifecycle status, including suspended or withdrawn, so private authorized consumers can see that state. An approved version does not declare the master currently safe, authentic or regulator-approved. No verification decision is changed. Draft/master-edit workflows may require a separate approved contract; this preparation does not redefine the detail summary to expose an unapproved version.
+
+The shared explicit projection and mapper emit only Product fields: owning organization ID, identity/category/manufacturer, current approved version name/optional brand, optional exact GTIN, master country/status/version/evidence level and ISO master timestamps. Private descriptions, declared claims, evidence and other version data are excluded. Optional nullable strings are omitted, not returned as contract-invalid nulls. List behavior is unchanged: it still reads its exact current pointer without the detail operation's approval/date eligibility filter.
+
+## Isolation and validation
+
+The query relies on the existing FORCE RLS protections for both products and product_versions from migrations 002/006. Owner-organization scope remains the existing boundary; manufacturer references do not grant another organization access. No privileges are broadened. Tests temporarily grant SELECT only if absent, restore grants they added and clean only their dedicated fixtures in ochuko_test. Performance data/grants roll back.
+
+Tests cover the actual Product response schema, validation before SQL, an unmounted route even with an untrusted bearer token, exact pointer selection with older/newer versions present, unknown/foreign/no-context reads, missing/unapproved states, inclusive start/exclusive end, NULL bounds, master lifecycle preservation, concurrent contexts and rollback cleanup. Integration validation reads the maintained contract directly with bounded YAML alias handling, independent of generated bundles. Performance tests exercise the real internal query over 10,000 products under RLS, with provisional 500 ms query/mapping and 100 ms SQL budgets.
+
+## Delivery gate
+
+Run the full available local gate before pushing a draft PR to dev; required CI, engineering review and explicit user merge approval follow. Native builds should skip this backend-only diff. Existing public k6/HTTP security/ZAP are regression checks only. The new operation still needs actual bearer/session/membership/permission integration, approved scope/permission names, explicit runtime grants, transport error handling and authenticated HTTP/load/security/DAST tests. Keep it marked Authentication integration pending rather than API complete. Rollback uses the prior image while retaining schema/RLS/data; no new migration is introduced.

@@ -55,14 +55,29 @@ it('connects as the non-owner runtime role and serves the account-free unavailab
     .expect(503);
 });
 
-it('forces RLS on eight relations and isolates products across two tenants', async () => {
+it('forces RLS on required tenant relations and isolates products across two tenants', async () => {
   await owner.query('BEGIN');
   try {
     const enforced = await owner.query(`
       SELECT relname FROM pg_class JOIN pg_namespace n ON n.oid = relnamespace
       WHERE nspname = 'ochuko' AND relforcerowsecurity AND relrowsecurity
     `);
-    expect(enforced.rowCount).toBe(8);
+    expect(
+      enforced.rows.map((row: { relname: string }) => row.relname),
+    ).toEqual(
+      expect.arrayContaining([
+        'organizations',
+        'evidence_documents',
+        'products',
+        'product_versions',
+        'production_batches',
+        'serialization_jobs',
+        'serialized_items',
+        'aggregation_units',
+        'import_consignments',
+        'impact_metrics',
+      ]),
+    );
     const first = randomUUID();
     const second = randomUUID();
     const category = randomUUID();

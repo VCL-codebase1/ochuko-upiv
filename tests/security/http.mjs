@@ -1,6 +1,53 @@
 import assert from 'node:assert/strict';
 
 const base = process.env.BASE_URL ?? 'http://127.0.0.1:3000';
+const safety = await fetch(base + '/v1/public/safety-alerts?limit=20', {
+  headers: { Origin: 'https://untrusted.example.invalid' },
+});
+assert.equal(safety.status, 200);
+assert.equal(safety.headers.get('cache-control'), 'no-store');
+assert.equal(safety.headers.get('x-content-type-options'), 'nosniff');
+assert.equal(safety.headers.get('access-control-allow-origin'), null);
+assert.ok(safety.headers.get('x-correlation-id'));
+const safetyBody = await safety.json();
+assert.ok(Array.isArray(safetyBody.items));
+assert.ok(safetyBody.items.length <= 20);
+assert.equal(safetyBody.page.limit, 20);
+assert.equal(safetyBody.page.hasMore, false);
+const privacy = await fetch(base + '/v1/public/privacy-notice?locale=en', {
+  headers: { Origin: 'https://untrusted.example.invalid' },
+});
+assert.equal(privacy.status, 404);
+assert.match(
+  privacy.headers.get('content-type'),
+  /^application\/problem\+json/,
+);
+assert.equal(privacy.headers.get('cache-control'), 'no-store');
+assert.equal(privacy.headers.get('x-content-type-options'), 'nosniff');
+assert.equal(privacy.headers.get('access-control-allow-origin'), null);
+assert.ok(privacy.headers.get('x-correlation-id'));
+const privacyBody = await privacy.text();
+assert.equal(JSON.parse(privacyBody).code, 'not_found');
+assert.equal(
+  JSON.parse(privacyBody).correlationId,
+  privacy.headers.get('x-correlation-id'),
+);
+assert.doesNotMatch(
+  privacyBody,
+  /approval_reference|recorded_by|postgres|stack/,
+);
+const education = await fetch(base + '/v1/public/education?locale=en', {
+  headers: { Origin: 'https://untrusted.example.invalid' },
+});
+assert.equal(education.status, 200);
+assert.equal(education.headers.get('cache-control'), 'no-store');
+assert.equal(education.headers.get('x-content-type-options'), 'nosniff');
+assert.equal(education.headers.get('access-control-allow-origin'), null);
+assert.ok(education.headers.get('x-correlation-id'));
+const educationBody = await education.json();
+assert.ok(Array.isArray(educationBody.items));
+assert.ok(educationBody.items.length <= 4);
+assert.equal(educationBody.page.hasMore, false);
 const code = 'ci-sensitive-fixture';
 const response = await fetch(base + '/v1/public/verify/' + code, {
   headers: { Origin: 'https://untrusted.example.invalid' },
