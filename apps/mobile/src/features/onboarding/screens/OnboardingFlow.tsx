@@ -1,5 +1,3 @@
-import { useState } from 'react';
-
 import { OnboardingScreen } from './OnboardingScreen';
 import { WelcomeScreen } from './WelcomeScreen';
 
@@ -12,16 +10,15 @@ export function OnboardingFlow({
   onStartVerifying,
   onExplore,
 }: OnboardingFlowProps) {
-  const [showWelcome, setShowWelcome] = useState(false);
-
-  if (showWelcome) {
-    return (
-      <WelcomeScreen
-        onStartVerifying={onStartVerifying}
-        onExplore={onExplore}
-      />
-    );
-  }
-
-  return <OnboardingScreen onWelcome={() => setShowWelcome(true)} />;
+  return (
+    <OnboardingScreen
+      renderWelcome={(motion) => (
+        <WelcomeScreen
+          motion={motion}
+          onStartVerifying={onStartVerifying}
+          onExplore={onExplore}
+        />
+      )}
+    />
+  );
 }

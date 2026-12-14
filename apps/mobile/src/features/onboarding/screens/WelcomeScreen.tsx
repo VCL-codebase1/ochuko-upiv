@@ -4,9 +4,11 @@ import {
   ScrollView,
   StyleSheet,
   Text,
+  Animated,
   View,
   useWindowDimensions,
 } from 'react-native';
+import type { SlideMotion } from '../data/onboardingMotion';
 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -18,11 +20,13 @@ import logo from '../../../../assets/splash/splash-final.png';
 type WelcomeScreenProps = {
   onStartVerifying: () => void;
   onExplore: () => void;
+  motion?: SlideMotion;
 };
 
 export function WelcomeScreen({
   onStartVerifying,
   onExplore,
+  motion,
 }: WelcomeScreenProps) {
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
@@ -43,7 +47,19 @@ export function WelcomeScreen({
           },
         ]}
       >
-        <View style={styles.heroContent}>
+        <Animated.View
+          style={[
+            styles.heroContent,
+            motion && {
+              opacity: motion.textOpacity,
+              transform: [
+                {
+                  translateY: motion.textTranslateY,
+                },
+              ],
+            },
+          ]}
+        >
           <Text accessibilityRole="header" style={styles.heading}>
             Welcome
           </Text>
@@ -62,7 +78,7 @@ export function WelcomeScreen({
             Your first step towards more informed and confident product
             verification starts here.
           </Text>
-        </View>
+        </Animated.View>
       </View>
 
       <View

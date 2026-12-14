@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
-
+import { AccessibilityInfo, Dimensions } from 'react-native';
 import { OnboardingFlow } from './OnboardingFlow';
 
 jest.mock('expo-image', () => ({
@@ -59,5 +59,95 @@ describe('OnboardingFlow', () => {
     );
 
     expect(onExplore).toHaveBeenCalledTimes(1);
+  });
+
+  it('supports swiping forward and backward', () => {
+    render(
+      <OnboardingFlow onStartVerifying={jest.fn()} onExplore={jest.fn()} />,
+    );
+
+    const width = Dimensions.get('window').width;
+    const pager = screen.getByTestId('onboarding-pager');
+
+    function swipeTo(index: number) {
+      fireEvent(pager, 'scrollBeginDrag');
+
+      fireEvent(pager, 'momentumScrollEnd', {
+        nativeEvent: {
+          contentOffset: {
+            x: index * width,
+            y: 0,
+          },
+        },
+      });
+    }
+
+    swipeTo(1);
+
+    expect(screen.getByText('Verify with confidence.')).toBeTruthy();
+
+    swipeTo(2);
+
+    expect(screen.getByText('Welcome')).toBeTruthy();
+
+    swipeTo(1);
+
+    expect(screen.getByText('Verify with confidence.')).toBeTruthy();
+
+    swipeTo(0);
+
+    expect(screen.getByText('Know what you buy.')).toBeTruthy();
+  });
+
+  it('keeps pagination synchronized with swiping', () => {
+    render(
+      <OnboardingFlow onStartVerifying={jest.fn()} onExplore={jest.fn()} />,
+    );
+
+    const width = Dimensions.get('window').width;
+
+    fireEvent(screen.getByTestId('onboarding-pager'), 'momentumScrollEnd', {
+      nativeEvent: {
+        contentOffset: {
+          x: width,
+          y: 0,
+        },
+      },
+    });
+
+    expect(screen.getByLabelText('Page 2 of 3')).toBeTruthy();
+  });
+
+  it('does not complete onboarding when the user skips', () => {
+    const onStartVerifying = jest.fn();
+    const onExplore = jest.fn();
+
+    render(
+      <OnboardingFlow
+        onStartVerifying={onStartVerifying}
+        onExplore={onExplore}
+      />,
+    );
+
+    fireEvent.press(
+      screen.getByRole('button', {
+        name: 'Skip',
+      }),
+    );
+
+    expect(screen.getByText('Welcome')).toBeTruthy();
+
+    expect(onStartVerifying).not.toHaveBeenCalled();
+    expect(onExplore).not.toHaveBeenCalled();
+  });
+
+  beforeEach(() => {
+    jest
+      .spyOn(AccessibilityInfo, 'isReduceMotionEnabled')
+      .mockReturnValue(new Promise<boolean>(() => undefined));
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
   });
 });

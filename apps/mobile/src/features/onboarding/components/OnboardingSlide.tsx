@@ -1,6 +1,7 @@
 import { Image } from 'expo-image';
 
 import {
+  Animated,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -17,21 +18,24 @@ import { brand } from '../../../theme/brand';
 import type { OnboardingContent } from '../data/onboardingContent';
 
 import { PaginationIndicator } from './PaginationIndicator';
-
+import { onboardingMotion, type SlideMotion } from '../data/onboardingMotion';
 type OnboardingSlideProps = {
   content: OnboardingContent;
   activeIndex: number;
   pageCount: number;
   onNext: () => void;
   onSkip: () => void;
+  motion?: SlideMotion;
+  progress?: Animated.AnimatedInterpolation<number>;
 };
-
 export function OnboardingSlide({
   content,
   activeIndex,
   pageCount,
   onNext,
   onSkip,
+  motion,
+  progress,
 }: OnboardingSlideProps) {
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
@@ -49,13 +53,29 @@ export function OnboardingSlide({
       bounces={false}
     >
       <View style={[styles.imageContainer, { height: imageHeight }]}>
-        <Image
-          source={content.image}
-          style={styles.image}
-          contentFit="cover"
-          transition={0}
-          accessible={false}
-        />
+        <Animated.View
+          style={[
+            styles.image,
+            motion && {
+              transform: [
+                {
+                  translateX: motion.imageTranslateX,
+                },
+                {
+                  scale: onboardingMotion.imageScale,
+                },
+              ],
+            },
+          ]}
+        >
+          <Image
+            source={content.image}
+            style={styles.image}
+            contentFit="cover"
+            transition={0}
+            accessible={false}
+          />
+        </Animated.View>
 
         <Pressable
           accessibilityRole="button"
@@ -72,7 +92,11 @@ export function OnboardingSlide({
         </Pressable>
 
         <View style={styles.pagination}>
-          <PaginationIndicator count={pageCount} activeIndex={activeIndex} />
+          <PaginationIndicator
+            count={pageCount}
+            activeIndex={activeIndex}
+            progress={progress}
+          />
         </View>
       </View>
 
@@ -84,13 +108,25 @@ export function OnboardingSlide({
           },
         ]}
       >
-        <View style={styles.textContainer}>
+        <Animated.View
+          style={[
+            styles.textContainer,
+            motion && {
+              opacity: motion.textOpacity,
+              transform: [
+                {
+                  translateY: motion.textTranslateY,
+                },
+              ],
+            },
+          ]}
+        >
           <Text accessibilityRole="header" style={styles.title}>
             {content.title}
           </Text>
 
           <Text style={styles.description}>{content.description}</Text>
-        </View>
+        </Animated.View>
 
         <View style={styles.buttonContainer}>
           <GradientButton
