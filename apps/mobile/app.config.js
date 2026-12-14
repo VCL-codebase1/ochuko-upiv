@@ -3,6 +3,8 @@ const development = process.env.OCHUKO_LOCAL_HTTP === '1';
 module.exports = {
   name: 'Ochuko',
   slug: 'ochuko-upiv',
+  icon: './assets/splash/splash-opening.png',
+
   version: '0.1.0',
   platforms: ['ios', 'android'],
   ios: {
@@ -23,14 +25,14 @@ module.exports = {
         },
       },
     ],
-    [
-      'expo-splash-screen',
-      {
-        backgroundColor: '#F6F8F7',
-        image: './assets/splash/splash-opening.png',
-        imageWidth: 200,
-        resizeMode: 'contain',
-      },
-    ],
+   [
+  'expo-splash-screen',
+  {
+    backgroundColor: '#154578',
+    image: './assets/splash/splash-opening.png',
+    imageWidth: 200,
+    resizeMode: 'contain',
+  },
+],
   ],
 };

@@ -1,6 +1,14 @@
+
 import { useEffect, useRef, useState } from 'react';
 import { Image } from 'expo-image';
-import { Animated, Easing, StyleSheet, View } from 'react-native';
+
+import {
+  Animated,
+  Easing,
+  Image as NativeImage,
+  StyleSheet,
+  View,
+} from 'react-native';
 
 import openingFrame from '../../../assets/splash/splash-opening.png';
 import animation from '../../../assets/splash/ochuko-splash-v3.webp';
@@ -10,7 +18,10 @@ const EYE_DURATION = 3212;
 const TEXT_DURATION = 400;
 
 export const SPLASH_DURATION = 4300;
-export const SPLASH_BACKGROUND = '#F6F8F7';
+export const SPLASH_BACKGROUND = '#154578';
+
+export const SPLASH_GRADIENT =
+  'linear-gradient(177.96deg, #2072B4 -0.24%, #071737 98.28%)';
 
 type AnimatedSplashProps = {
   phase: 'opening' | 'playing' | 'final';
@@ -23,13 +34,22 @@ export function AnimatedSplash({
   onReady,
   onError,
 }: AnimatedSplashProps) {
-  const [animationDisplayed, setAnimationDisplayed] = useState(false);
+  const [animationDisplayed, setAnimationDisplayed] =
+    useState(false);
 
-  const [eyeFinished, setEyeFinished] = useState(false);
+  const [eyeFinished, setEyeFinished] =
+    useState(false);
 
-  const titleProgress = useRef(new Animated.Value(0)).current;
+  const [finalFrameReady, setFinalFrameReady] =
+    useState(false);
 
-  const subtitleProgress = useRef(new Animated.Value(0)).current;
+  const titleProgress = useRef(
+    new Animated.Value(0),
+  ).current;
+
+  const subtitleProgress = useRef(
+    new Animated.Value(0),
+  ).current;
 
   useEffect(() => {
     if (phase !== 'playing' || !animationDisplayed) {
@@ -61,50 +81,98 @@ export function AnimatedSplash({
       clearTimeout(timer);
       reveal.stop();
     };
-  }, [phase, animationDisplayed, titleProgress, subtitleProgress]);
+  }, [
+    phase,
+    animationDisplayed,
+    titleProgress,
+    subtitleProgress,
+  ]);
 
   const source =
     phase === 'opening'
       ? openingFrame
-      : phase === 'final' || eyeFinished
+      : phase === 'final'
         ? finalFrame
         : animation;
 
-  const titleTranslateY = titleProgress.interpolate({
-    inputRange: [0, 1],
-    outputRange: [24, 0],
-  });
+  const showFinalEye =
+    phase === 'final' || eyeFinished;
 
-  const subtitleTranslateY = subtitleProgress.interpolate({
-    inputRange: [0, 1],
-    outputRange: [16, 0],
-  });
+  const showFinalImage =
+    showFinalEye && finalFrameReady;
+
+  const titleTranslateY =
+    titleProgress.interpolate({
+      inputRange: [0, 1],
+      outputRange: [24, 0],
+    });
+
+  const subtitleTranslateY =
+    subtitleProgress.interpolate({
+      inputRange: [0, 1],
+      outputRange: [16, 0],
+    });
 
   const showStaticBrand = phase === 'final';
 
   return (
     <View style={styles.container}>
       <View style={styles.logoContainer}>
+
+        {/* Animated eye layer */}
+
         <Image
-          key={`${phase}-${eyeFinished}`}
+          key={phase}
           source={source}
-          style={styles.image}
+          style={[
+            styles.image,
+            showFinalImage && styles.hiddenImage,
+          ]}
           contentFit="contain"
-          autoplay={phase === 'playing' && !eyeFinished}
+          autoplay={
+            phase === 'playing' && !eyeFinished
+          }
           transition={0}
           onDisplay={() => {
             if (phase === 'opening') {
               onReady();
             }
 
-            if (phase === 'playing' && !eyeFinished && !animationDisplayed) {
+            if (
+              phase === 'playing' &&
+              !eyeFinished &&
+              !animationDisplayed
+            ) {
               setAnimationDisplayed(true);
               onReady();
             }
           }}
-          onError={onError}
+          onError={() => {
+            if (!showFinalImage) {
+              onError();
+            }
+          }}
           accessible={false}
         />
+
+        {/* Preloaded static eye layer */}
+
+        <NativeImage
+          source={finalFrame}
+          resizeMode="contain"
+          onLoad={() => setFinalFrameReady(true)}
+          onError={() => setFinalFrameReady(false)}
+          style={[
+            styles.image,
+            styles.finalImage,
+            {
+              opacity: showFinalImage ? 1 : 0,
+            },
+          ]}
+          accessible={false}
+        />
+
+        {/* Brand name and tagline */}
 
         <View style={styles.brandContainer}>
           <View style={styles.titleMask}>
@@ -112,10 +180,14 @@ export function AnimatedSplash({
               style={[
                 styles.title,
                 {
-                  opacity: showStaticBrand ? 1 : titleProgress,
+                  opacity: showStaticBrand
+                    ? 1
+                    : titleProgress,
                   transform: [
                     {
-                      translateY: showStaticBrand ? 0 : titleTranslateY,
+                      translateY: showStaticBrand
+                        ? 0
+                        : titleTranslateY,
                     },
                   ],
                 },
@@ -130,10 +202,14 @@ export function AnimatedSplash({
               style={[
                 styles.subtitle,
                 {
-                  opacity: showStaticBrand ? 1 : subtitleProgress,
+                  opacity: showStaticBrand
+                    ? 1
+                    : subtitleProgress,
                   transform: [
                     {
-                      translateY: showStaticBrand ? 0 : subtitleTranslateY,
+                      translateY: showStaticBrand
+                        ? 0
+                        : subtitleTranslateY,
                     },
                   ],
                 },
@@ -152,28 +228,37 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: SPLASH_BACKGROUND,
+    backgroundImage: SPLASH_GRADIENT,
     justifyContent: 'center',
     alignItems: 'center',
   },
 
   logoContainer: {
     width: 200,
-    height: (200 * 225) / 372,
     alignItems: 'center',
+    justifyContent: 'center',
   },
-
   image: {
     width: 200,
     height: (200 * 225) / 372,
   },
 
-  brandContainer: {
+  finalImage: {
     position: 'absolute',
-    top: '100%',
-    width: 280,
-    alignItems: 'center',
-    marginTop: -12,
+    top: 0,
+    left: 0,
   },
+
+  hiddenImage: {
+    opacity: 0,
+  },
+
+ brandContainer: {
+  width: 280,
+  alignItems: 'center',
+  justifyContent: 'center',
+  marginTop: 12,
+},
 
   titleMask: {
     overflow: 'hidden',
@@ -188,7 +273,7 @@ const styles = StyleSheet.create({
     fontSize: 34,
     fontWeight: '800',
     letterSpacing: 4,
-    color: '#17689C',
+    color: '#FFFFFF',
     textAlign: 'center',
     includeFontPadding: false,
   },
@@ -197,7 +282,7 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: '600',
     letterSpacing: 2.5,
-    color: '#168B98',
+    color: '#B1D8CB',
     textAlign: 'center',
     includeFontPadding: false,
   },
