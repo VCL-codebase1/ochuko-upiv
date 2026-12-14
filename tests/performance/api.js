@@ -29,12 +29,19 @@ export const options = {
       iterations: 10,
       exec: 'privacy',
     },
+    safety: {
+      executor: 'shared-iterations',
+      vus: 1,
+      iterations: 10,
+      exec: 'safety',
+    },
   },
   thresholds: {
     'http_req_duration{scenario:routing}': ['p(95)<250', 'p(99)<500'],
     'http_req_duration{scenario:verification}': ['p(95)<500'],
     'http_req_duration{scenario:education}': ['p(95)<500'],
     'http_req_duration{scenario:privacy}': ['p(95)<500'],
+    'http_req_duration{scenario:safety}': ['p(95)<500'],
     unexpected_responses: ['count==0'],
     checks: ['rate==1'],
   },
@@ -78,4 +85,17 @@ export function privacy() {
     404,
     'not_found',
   );
+}
+
+export function safety() {
+  const response = http.get(base + '/v1/public/safety-alerts?limit=20');
+  const valid = check(response, {
+    'safety collection succeeds': (result) => result.status === 200,
+    'safety collection is bounded': (result) =>
+      Array.isArray(result.json('items')) &&
+      result.json('items').length <= 20 &&
+      result.json('page.limit') === 20 &&
+      result.json('page.hasMore') === false,
+  });
+  failures.add(valid ? 0 : 1);
 }

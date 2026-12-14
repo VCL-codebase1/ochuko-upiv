@@ -5,6 +5,7 @@ import { DatabaseModule } from './database/database.module';
 import { VerificationModule } from './modules/verification/verification.module';
 import { EducationModule } from './modules/education/education.module';
 import { PrivacyModule } from './modules/privacy/privacy.module';
+import { SafetyAlertsModule } from './modules/safety-alerts/safety-alerts.module';
 
 @Module({
   imports: [
@@ -14,6 +15,7 @@ import { PrivacyModule } from './modules/privacy/privacy.module';
     VerificationModule,
     EducationModule,
     PrivacyModule,
+    SafetyAlertsModule,
   ],
 })
 export class AppModule {}
