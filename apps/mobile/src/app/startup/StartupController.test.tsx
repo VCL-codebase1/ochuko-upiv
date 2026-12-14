@@ -4,6 +4,7 @@ import {
   fireEvent,
   render,
   screen,
+  renderAsync,
 } from '@testing-library/react-native';
 
 import { AccessibilityInfo, Pressable, Text, View } from 'react-native';
@@ -77,8 +78,8 @@ describe('StartupController', () => {
     });
   }
 
-  it('initially displays the opening splash', () => {
-    render(application());
+  it('initially displays the opening splash', async () => {
+    await renderAsync(application());
 
     expect(screen.getByText('opening')).toBeTruthy();
 
