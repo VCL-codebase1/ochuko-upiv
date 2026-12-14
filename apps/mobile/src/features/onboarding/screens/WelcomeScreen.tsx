@@ -16,6 +16,7 @@ import { GradientButton } from '../../../components/ui/GradientButton';
 import { brand } from '../../../theme/brand';
 
 import logo from '../../../../assets/splash/splash-final.png';
+import { useTypography } from '../../../theme/fonts';
 
 type WelcomeScreenProps = {
   onStartVerifying: () => void;
@@ -30,7 +31,7 @@ export function WelcomeScreen({
 }: WelcomeScreenProps) {
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
-
+  const font = useTypography();
   return (
     <ScrollView
       style={styles.container}
@@ -60,7 +61,10 @@ export function WelcomeScreen({
             },
           ]}
         >
-          <Text accessibilityRole="header" style={styles.heading}>
+          <Text
+            accessibilityRole="header"
+            style={[styles.heading, font('bold')]}
+          >
             Welcome
           </Text>
 
@@ -74,7 +78,7 @@ export function WelcomeScreen({
 
           <Text style={styles.wordmark}>OCHUKO</Text>
 
-          <Text style={styles.description}>
+          <Text style={[styles.description, font('regular')]}>
             Your first step towards more informed and confident product
             verification starts here.
           </Text>

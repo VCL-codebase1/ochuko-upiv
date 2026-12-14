@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
-
+import { AccessibilityInfo } from 'react-native';
 import { OnboardingScreen } from './OnboardingScreen';
 
 jest.mock('expo-image', () => ({
@@ -73,4 +73,13 @@ describe('OnboardingScreen', () => {
 
     expect(onWelcome).toHaveBeenCalledTimes(1);
   });
+});
+beforeEach(() => {
+  jest
+    .spyOn(AccessibilityInfo, 'isReduceMotionEnabled')
+    .mockReturnValue(new Promise<boolean>(() => undefined));
+});
+
+afterEach(() => {
+  jest.restoreAllMocks();
 });

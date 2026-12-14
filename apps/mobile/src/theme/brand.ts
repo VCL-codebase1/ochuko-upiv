@@ -16,9 +16,10 @@ export const brand = {
   gradients: {
     vertical: 'linear-gradient(177.96deg, #2072B4 -0.24%, #071737 98.28%)',
 
-    horizontal: 'linear-gradient(90deg, #2072B4 0%, #092043 100%)',
+    horizontal: 'linear-gradient(90deg, #2072B4 0%, #092043 99.76%)',
 
-    surface: 'linear-gradient(135deg, #FFFFFF 0%, #E4F8FB 100%)',
+    // surface: 'linear-gradient(135deg, #E8F5FF 0%, #FFFFFF 80%)',
+    surface: 'linear-gradient(183.39deg, #E8F5FF 0.19%, #FFFFFF 98.12%)',
   },
 
   spacing: {

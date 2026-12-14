@@ -7,7 +7,7 @@ import {
 } from 'react-native';
 
 import { brand } from '../../theme/brand';
-
+import { useTypography } from '../../theme/fonts';
 type GradientButtonProps = {
   label: string;
   onPress: () => void;
@@ -26,7 +26,7 @@ export function GradientButton({
   style,
 }: GradientButtonProps) {
   const isPrimary = variant === 'primary';
-
+  const font = useTypography();
   return (
     <Pressable
       accessibilityRole="button"
@@ -48,6 +48,7 @@ export function GradientButton({
           styles.label,
           isPrimary ? styles.primaryLabel : styles.outlineLabel,
           disabled && styles.disabledLabel,
+          font('medium'),
         ]}
       >
         {label}

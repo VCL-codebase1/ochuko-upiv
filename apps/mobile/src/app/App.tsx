@@ -3,15 +3,18 @@ import { RootNavigator } from './navigation/RootNavigator';
 import { StartupController } from './startup/StartupController';
 
 import { OnboardingGate } from '../features/onboarding/OnboardingGate';
+import { FontProvider } from '../theme/fonts';
 
 export default function App() {
   return (
-    <AppProviders>
-      <StartupController>
-        <OnboardingGate>
-          <RootNavigator />
-        </OnboardingGate>
-      </StartupController>
-    </AppProviders>
+    <FontProvider>
+      <AppProviders>
+        <StartupController>
+          <OnboardingGate>
+            <RootNavigator />
+          </OnboardingGate>
+        </StartupController>
+      </AppProviders>
+    </FontProvider>
   );
 }

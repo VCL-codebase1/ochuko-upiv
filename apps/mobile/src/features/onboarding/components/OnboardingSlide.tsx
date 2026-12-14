@@ -9,7 +9,7 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
-
+import { useTypography } from '../../../theme/fonts';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { GradientButton } from '../../../components/ui/GradientButton';
@@ -39,7 +39,7 @@ export function OnboardingSlide({
 }: OnboardingSlideProps) {
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
-
+  const font = useTypography();
   const imageHeight = Math.max(
     200,
     Math.min(width * (444 / 390), height * 0.54),
@@ -88,7 +88,7 @@ export function OnboardingSlide({
             pressed && styles.skipPressed,
           ]}
         >
-          <Text style={styles.skipLabel}>Skip</Text>
+          <Text style={[styles.skipLabel, font('medium')]}>Skip</Text>
         </Pressable>
 
         <View style={styles.pagination}>
@@ -121,11 +121,13 @@ export function OnboardingSlide({
             },
           ]}
         >
-          <Text accessibilityRole="header" style={styles.title}>
+          <Text accessibilityRole="header" style={[styles.title, font('bold')]}>
             {content.title}
           </Text>
 
-          <Text style={styles.description}>{content.description}</Text>
+          <Text style={[styles.description, font('regular')]}>
+            {content.description}
+          </Text>
         </Animated.View>
 
         <View style={styles.buttonContainer}>

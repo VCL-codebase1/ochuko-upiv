@@ -21,6 +21,7 @@ module.exports = {
   plugins: [
     'expo-secure-store',
     'expo-image',
+    'expo-font',
     [
       'expo-build-properties',
       {
