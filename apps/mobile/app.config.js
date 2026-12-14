@@ -14,9 +14,23 @@ module.exports = {
   android: { package: 'com.ochuko.upiv' },
   plugins: [
     'expo-secure-store',
+    'expo-image',
     [
       'expo-build-properties',
-      { android: { usesCleartextTraffic: development } },
+      {
+        android: {
+          usesCleartextTraffic: development,
+        },
+      },
+    ],
+    [
+      'expo-splash-screen',
+      {
+        backgroundColor: '#F6F8F7',
+        image: './assets/splash/splash-opening.png',
+        imageWidth: 200,
+        resizeMode: 'contain',
+      },
     ],
   ],
 };
