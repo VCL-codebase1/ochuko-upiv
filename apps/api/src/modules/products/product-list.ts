@@ -93,6 +93,23 @@ export function mapProductPage(rows: ProductListRow[], limit: number) {
   };
 }
 
+// Shared Product projection for internal product queries; no private version fields.
+export const productReadFields = {
+  id: products.id,
+  ownerOrganizationId: products.ownerOrganizationId,
+  name: productVersions.name,
+  brand: productVersions.brand,
+  gtin: products.gtin,
+  categoryId: products.categoryId,
+  manufacturerOrganizationId: products.manufacturerOrganizationId,
+  countryOfOrigin: products.countryOfOrigin,
+  status: products.status,
+  currentVersion: products.currentVersion,
+  evidenceLevel: products.evidenceLevel,
+  createdAt: products.createdAt,
+  updatedAt: products.updatedAt,
+};
+
 /**
  * INTERNAL PREPARATION ONLY. No controller/provider is mounted.
  * BE-1 must authenticate and authorize before supplying a tenant transaction.
@@ -104,21 +121,7 @@ export async function listProducts(
 ) {
   const parsed = productListQuery.parse(query);
   const rows = await session
-    .select({
-      id: products.id,
-      ownerOrganizationId: products.ownerOrganizationId,
-      name: productVersions.name,
-      brand: productVersions.brand,
-      gtin: products.gtin,
-      categoryId: products.categoryId,
-      manufacturerOrganizationId: products.manufacturerOrganizationId,
-      countryOfOrigin: products.countryOfOrigin,
-      status: products.status,
-      currentVersion: products.currentVersion,
-      evidenceLevel: products.evidenceLevel,
-      createdAt: products.createdAt,
-      updatedAt: products.updatedAt,
-    })
+    .select(productReadFields)
     .from(products)
     .leftJoin(
       productVersions,
