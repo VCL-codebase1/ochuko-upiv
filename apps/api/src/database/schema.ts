@@ -114,3 +114,49 @@ export const products = ochuko.table('products', {
     .defaultNow()
     .notNull(),
 });
+
+export const productVersions = ochuko.table('product_versions', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  productId: uuid('product_id')
+    .notNull()
+    .references(() => products.id),
+  versionNumber: integer('version_number').notNull(),
+  name: text('name').notNull(),
+  brand: text('brand'),
+  description: text('description'),
+  packaging: jsonb('packaging')
+    .$type<Record<string, unknown>>()
+    .default({})
+    .notNull(),
+  composition: jsonb('composition').$type<unknown[]>().default([]).notNull(),
+  ingredients: jsonb('ingredients').$type<string[]>().default([]).notNull(),
+  allergens: jsonb('allergens').$type<string[]>().default([]).notNull(),
+  warnings: jsonb('warnings').$type<string[]>().default([]).notNull(),
+  storageInstructions: text('storage_instructions'),
+  usageInstructions: text('usage_instructions'),
+  declaredClaims: jsonb('declared_claims')
+    .$type<Record<string, unknown>>()
+    .default({})
+    .notNull(),
+  status: text('status', {
+    enum: [
+      'draft',
+      'submitted',
+      'under_review',
+      'approved',
+      'rejected',
+      'superseded',
+    ],
+  })
+    .default('draft')
+    .notNull(),
+  effectiveFrom: timestamp('effective_from', { withTimezone: true }),
+  effectiveUntil: timestamp('effective_until', { withTimezone: true }),
+  submittedAt: timestamp('submitted_at', { withTimezone: true }),
+  approvedAt: timestamp('approved_at', { withTimezone: true }),
+  // SQL owns the app_users FK; identity mappings are outside this read layer.
+  createdBy: uuid('created_by'),
+  createdAt: timestamp('created_at', { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+});
