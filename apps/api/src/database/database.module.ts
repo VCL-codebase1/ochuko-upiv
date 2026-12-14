@@ -30,8 +30,8 @@ export class Database implements OnModuleDestroy {
 
   async assertReady(): Promise<void> {
     const result = await this.pool.query<{ ready: boolean }>(`
-      SELECT count(*) = 5 AS ready FROM ochuko_migrations.applied
-      WHERE name IN ('001_initial_schema.sql', '002_foundation_rls.sql', '003_consumer_education.sql', '004_privacy_notices.sql', '005_public_safety_alerts.sql')
+      SELECT count(*) = 6 AS ready FROM ochuko_migrations.applied
+      WHERE name IN ('001_initial_schema.sql', '002_foundation_rls.sql', '003_consumer_education.sql', '004_privacy_notices.sql', '005_public_safety_alerts.sql', '006_product_list_preparation.sql')
         AND current_user = 'ochuko_app'
         AND EXISTS (
           SELECT 1 FROM pg_roles WHERE rolname = current_user
