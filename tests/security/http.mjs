@@ -1,6 +1,28 @@
 import assert from 'node:assert/strict';
 
 const base = process.env.BASE_URL ?? 'http://127.0.0.1:3000';
+const privacy = await fetch(base + '/v1/public/privacy-notice?locale=en', {
+  headers: { Origin: 'https://untrusted.example.invalid' },
+});
+assert.equal(privacy.status, 404);
+assert.match(
+  privacy.headers.get('content-type'),
+  /^application\/problem\+json/,
+);
+assert.equal(privacy.headers.get('cache-control'), 'no-store');
+assert.equal(privacy.headers.get('x-content-type-options'), 'nosniff');
+assert.equal(privacy.headers.get('access-control-allow-origin'), null);
+assert.ok(privacy.headers.get('x-correlation-id'));
+const privacyBody = await privacy.text();
+assert.equal(JSON.parse(privacyBody).code, 'not_found');
+assert.equal(
+  JSON.parse(privacyBody).correlationId,
+  privacy.headers.get('x-correlation-id'),
+);
+assert.doesNotMatch(
+  privacyBody,
+  /approval_reference|recorded_by|postgres|stack/,
+);
 const education = await fetch(base + '/v1/public/education?locale=en', {
   headers: { Origin: 'https://untrusted.example.invalid' },
 });

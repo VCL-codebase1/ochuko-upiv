@@ -4,6 +4,7 @@ import { ConfigModule } from './config/config.module';
 import { DatabaseModule } from './database/database.module';
 import { VerificationModule } from './modules/verification/verification.module';
 import { EducationModule } from './modules/education/education.module';
+import { PrivacyModule } from './modules/privacy/privacy.module';
 
 @Module({
   imports: [
@@ -12,6 +13,7 @@ import { EducationModule } from './modules/education/education.module';
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 30 }]),
     VerificationModule,
     EducationModule,
+    PrivacyModule,
   ],
 })
 export class AppModule {}
