@@ -44,7 +44,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm format:check && pnpm lint && pnpm typecheck
-      - run: pnpm api:lint && pnpm api:check-generated
+      - run: pnpm api:lint && pnpm api:check-generated && pnpm api:check-register
       - name: Compare with the contract baseline
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}

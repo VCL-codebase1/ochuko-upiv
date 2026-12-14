@@ -23,6 +23,8 @@
     "api:lint": "redocly lint --config contracts/redocly.yaml contracts/openapi/openapi.yaml",
     "api:bundle": "redocly bundle --config contracts/redocly.yaml contracts/openapi/openapi.yaml --output contracts/dist/openapi.yaml",
     "api:diff": "node scripts/api-diff.mjs",
+    "api:register": "node scripts/api-register.mjs",
+    "api:check-register": "node scripts/api-register.mjs --check",
     "api:generate": "pnpm api:bundle && openapi-typescript contracts/dist/openapi.yaml --output packages/api-client/src/generated.ts",
     "api:check-generated": "pnpm api:bundle && openapi-typescript contracts/dist/openapi.yaml --output packages/api-client/src/generated.ts --check",
     "docker:up": "docker compose up -d --wait",
@@ -41,6 +43,7 @@
     "prettier": "3.10.2",
     "turbo": "2.11.14",
     "typescript": "5.9.3",
-    "typescript-eslint": "8.75.0"
+    "typescript-eslint": "8.75.0",
+    "yaml": "2.9.1"
   }
 }
