@@ -66,6 +66,7 @@ it('forces RLS on required tenant relations and isolates products across two ten
       enforced.rows.map((row: { relname: string }) => row.relname),
     ).toEqual(
       expect.arrayContaining([
+        'organizations',
         'evidence_documents',
         'products',
         'product_versions',
