@@ -1,5 +1,7 @@
 import {
   char,
+  bigint,
+  date,
   customType,
   integer,
   jsonb,
@@ -156,6 +158,40 @@ export const productVersions = ochuko.table('product_versions', {
   approvedAt: timestamp('approved_at', { withTimezone: true }),
   // SQL owns the app_users FK; identity mappings are outside this read layer.
   createdBy: uuid('created_by'),
+  createdAt: timestamp('created_at', { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+});
+
+export const productionBatches = ochuko.table('production_batches', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  ownerOrganizationId: uuid('owner_organization_id')
+    .notNull()
+    .references(() => organizations.id),
+  productId: uuid('product_id')
+    .notNull()
+    .references(() => products.id),
+  // SQL owns facility/user FKs; their domain mappings are outside this read layer.
+  facilityId: uuid('facility_id'),
+  batchNumber: text('batch_number').notNull(),
+  manufactureDate: date('manufacture_date', { mode: 'string' }),
+  expiryDate: date('expiry_date', { mode: 'string' }),
+  plannedQuantity: bigint('planned_quantity', { mode: 'bigint' }).notNull(),
+  status: text('status', {
+    enum: [
+      'draft',
+      'submitted',
+      'under_review',
+      'released',
+      'rejected',
+      'suspended',
+      'closed',
+    ],
+  })
+    .default('draft')
+    .notNull(),
+  qualityReleasedBy: uuid('quality_released_by'),
+  qualityReleasedAt: timestamp('quality_released_at', { withTimezone: true }),
   createdAt: timestamp('created_at', { withTimezone: true })
     .defaultNow()
     .notNull(),
