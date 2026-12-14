@@ -1,6 +1,19 @@
 import assert from 'node:assert/strict';
 
 const base = process.env.BASE_URL ?? 'http://127.0.0.1:3000';
+const safety = await fetch(base + '/v1/public/safety-alerts?limit=20', {
+  headers: { Origin: 'https://untrusted.example.invalid' },
+});
+assert.equal(safety.status, 200);
+assert.equal(safety.headers.get('cache-control'), 'no-store');
+assert.equal(safety.headers.get('x-content-type-options'), 'nosniff');
+assert.equal(safety.headers.get('access-control-allow-origin'), null);
+assert.ok(safety.headers.get('x-correlation-id'));
+const safetyBody = await safety.json();
+assert.ok(Array.isArray(safetyBody.items));
+assert.ok(safetyBody.items.length <= 20);
+assert.equal(safetyBody.page.limit, 20);
+assert.equal(safetyBody.page.hasMore, false);
 const privacy = await fetch(base + '/v1/public/privacy-notice?locale=en', {
   headers: { Origin: 'https://untrusted.example.invalid' },
 });
