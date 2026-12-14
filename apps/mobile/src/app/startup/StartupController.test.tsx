@@ -4,7 +4,6 @@ import {
   fireEvent,
   render,
   screen,
-  renderAsync,
 } from '@testing-library/react-native';
 
 import { AccessibilityInfo, Pressable, Text, View } from 'react-native';
@@ -78,8 +77,12 @@ describe('StartupController', () => {
     });
   }
 
-  it('initially displays the opening splash', async () => {
-    await renderAsync(application());
+  it('initially displays the opening splash', () => {
+    jest
+      .mocked(AccessibilityInfo.isReduceMotionEnabled)
+      .mockReturnValueOnce(new Promise<boolean>(() => undefined));
+
+    render(application());
 
     expect(screen.getByText('opening')).toBeTruthy();
 
