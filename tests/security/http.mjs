@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
 
 const base = process.env.BASE_URL ?? 'http://127.0.0.1:3000';
 const safety = await fetch(base + '/v1/public/safety-alerts?limit=20', {
@@ -14,6 +15,42 @@ assert.ok(Array.isArray(safetyBody.items));
 assert.ok(safetyBody.items.length <= 20);
 assert.equal(safetyBody.page.limit, 20);
 assert.equal(safetyBody.page.hasMore, false);
+
+for (const [path, body] of [
+  ['/v1/public/reports', { description: 'security probe' }],
+  ['/v1/public/verify/image', { documentId: randomUUID() }],
+]) {
+  const unauthenticated = await fetch(base + path, {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      Origin: 'https://untrusted.example.invalid',
+    },
+    body: JSON.stringify(body),
+  });
+  assert.equal(unauthenticated.status, 400);
+  assert.match(
+    unauthenticated.headers.get('content-type'),
+    /^application\/problem\+json/,
+  );
+  assert.equal(unauthenticated.headers.get('cache-control'), 'no-store');
+  assert.equal(
+    unauthenticated.headers.get('x-content-type-options'),
+    'nosniff',
+  );
+  assert.equal(
+    unauthenticated.headers.get('access-control-allow-origin'),
+    null,
+  );
+  assert.ok(unauthenticated.headers.get('x-correlation-id'));
+  const text = await unauthenticated.text();
+  assert.doesNotMatch(text, /postgres|stack|password|token/);
+  assert.equal(
+    JSON.parse(text).correlationId,
+    unauthenticated.headers.get('x-correlation-id'),
+  );
+}
+
 const privacy = await fetch(base + '/v1/public/privacy-notice?locale=en', {
   headers: { Origin: 'https://untrusted.example.invalid' },
 });

@@ -11,6 +11,9 @@ import {
 } from '@nestjs/common';
 import { ThrottlerGuard } from '@nestjs/throttler';
 import { z } from 'zod';
+import { DatabaseModule } from '../../database/database.module';
+import { ImageVerificationController } from './image-verification.controller';
+import { ImageVerificationService } from './image-verification.service';
 
 const querySchema = z.strictObject({
   locale: z.enum(['en', 'pcm', 'yo', 'ha', 'ig']).optional(),
@@ -38,7 +41,8 @@ export class VerificationController {
 }
 
 @Module({
-  controllers: [VerificationController],
-  providers: [VerificationService],
+  imports: [DatabaseModule],
+  controllers: [VerificationController, ImageVerificationController],
+  providers: [VerificationService, ImageVerificationService],
 })
 export class VerificationModule {}

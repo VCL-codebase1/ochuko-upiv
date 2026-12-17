@@ -6,6 +6,8 @@ import { VerificationModule } from './modules/verification/verification.module';
 import { EducationModule } from './modules/education/education.module';
 import { PrivacyModule } from './modules/privacy/privacy.module';
 import { SafetyAlertsModule } from './modules/safety-alerts/safety-alerts.module';
+import { IdentityModule } from './modules/identity/identity.module';
+import { PublicReportsModule } from './modules/reports/public-reports.module';
 
 @Module({
   imports: [
@@ -16,6 +18,8 @@ import { SafetyAlertsModule } from './modules/safety-alerts/safety-alerts.module
     EducationModule,
     PrivacyModule,
     SafetyAlertsModule,
+    IdentityModule,
+    PublicReportsModule,
   ],
 })
 export class AppModule {}

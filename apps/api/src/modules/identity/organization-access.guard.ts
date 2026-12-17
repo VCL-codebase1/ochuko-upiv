@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   ForbiddenException,
   Inject,
   Injectable,
@@ -9,6 +10,7 @@ import {
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import type { Request } from 'express';
+import { z } from 'zod';
 import { canAccessOrganization, type VerifiedMembership } from './access';
 
 const PERMISSION = Symbol('Organization permission');
@@ -45,8 +47,12 @@ export class OrganizationAccessGuard implements CanActivate {
       context.getHandler(),
       context.getClass(),
     ]);
-    if (typeof organizationId !== 'string' || !permission)
-      throw new ForbiddenException();
+    if (!permission) throw new ForbiddenException();
+    if (
+      typeof organizationId !== 'string' ||
+      !z.uuid().safeParse(organizationId).success
+    )
+      throw new BadRequestException();
 
     const membership = await this.memberships.resolve(
       accessToken,
