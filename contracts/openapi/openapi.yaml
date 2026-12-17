@@ -589,6 +589,98 @@ paths:
       - bearerAuth: []
       x-contract-status: draft-baseline
       x-error-format: RFC 9457 Problem Details
+  /v1/auth/login:
+    post:
+      operationId: login
+      tags:
+      - Identity & Organizations
+      summary: Authenticate with email, password and optional MFA code
+      description: 'DRAFT PROPOSAL - NOT APPROVED. Requires CTO and domain-owner review of the wire contract, MFA challenge precedence and credential storage before implementation or activation. Do not mount until ADR 0003 gates are evidenced.'
+      x-srd-requirements:
+      - IAM-001
+      - IAM-007
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Successful authentication
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+        '400': *id001
+        '401': *id007
+        '422': *id004
+        '429': *id005
+        '500': *id006
+      security: []
+      x-contract-status: draft-proposal
+      x-approval-required: CTO and domain owners
+      x-error-format: RFC 9457 Problem Details
+  /v1/auth/refresh:
+    post:
+      operationId: refresh
+      tags:
+      - Identity & Organizations
+      summary: Rotate a refresh token and issue a replacement access token
+      description: 'DRAFT PROPOSAL - NOT APPROVED. Requires CTO and domain-owner review of rotation reuse semantics, response shape and key provisioning before implementation or activation. Do not mount until ADR 0003 gates are evidenced.'
+      x-srd-requirements:
+      - IAM-008
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefreshRequest'
+      responses:
+        '200':
+          description: Rotated token pair
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+        '400': *id001
+        '401': *id007
+        '409': *id003
+        '429': *id005
+        '500': *id006
+      security: []
+      x-contract-status: draft-proposal
+      x-approval-required: CTO and domain owners
+      x-error-format: RFC 9457 Problem Details
+  /v1/auth/logout:
+    post:
+      operationId: logout
+      tags:
+      - Identity & Organizations
+      summary: Revoke the current server-side session
+      description: 'DRAFT PROPOSAL - NOT APPROVED. Requires CTO and domain-owner review of revocation scope and authenticated request shape before implementation or activation. Do not mount until ADR 0003 gates are evidenced.'
+      x-srd-requirements:
+      - IAM-010
+      parameters: []
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LogoutRequest'
+      responses:
+        '204':
+          description: Session revoked
+        '401': *id007
+        '429': *id005
+        '500': *id006
+      security:
+      - bearerAuth: []
+      x-contract-status: draft-proposal
+      x-approval-required: CTO and domain owners
+      x-error-format: RFC 9457 Problem Details
   /v1/organizations/{organizationId}/submit:
     post:
       operationId: submitOrganization
@@ -8074,6 +8166,63 @@ components:
             additionalProperties: false
       required:
       - keys
+    LoginRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 12
+          maxLength: 1024
+        mfaCode:
+          type: string
+          minLength: 6
+          maxLength: 12
+      required:
+      - email
+      - password
+      additionalProperties: false
+    RefreshRequest:
+      type: object
+      properties:
+        refreshToken:
+          type: string
+          minLength: 43
+          maxLength: 43
+      required:
+      - refreshToken
+      additionalProperties: false
+    LogoutRequest:
+      type: object
+      properties:
+        refreshToken:
+          type: string
+          minLength: 43
+          maxLength: 43
+      additionalProperties: false
+    TokenResponse:
+      type: object
+      properties:
+        accessToken:
+          type: string
+        refreshToken:
+          type: string
+        tokenType:
+          type: string
+          enum:
+          - Bearer
+        expiresIn:
+          type: integer
+          minimum: 1
+          maximum: 300
+      required:
+      - accessToken
+      - refreshToken
+      - tokenType
+      - expiresIn
+      additionalProperties: false
     AuthContext:
       type: object
       properties:

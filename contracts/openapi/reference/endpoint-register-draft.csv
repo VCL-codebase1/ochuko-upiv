@@ -1,0 +1,4 @@
+method,path,operationId,tag,summary,srd,auth,request,response
+POST,/v1/auth/login,login,Identity & Organizations,[DRAFT PROPOSAL - UNAPPROVED] Authenticate with email password and optional MFA,IAM-001;IAM-007,Public,LoginRequest,TokenResponse
+POST,/v1/auth/refresh,refresh,Identity & Organizations,[DRAFT PROPOSAL - UNAPPROVED] Rotate refresh token and issue replacement access token,IAM-008,Public,RefreshRequest,TokenResponse
+POST,/v1/auth/logout,logout,Identity & Organizations,[DRAFT PROPOSAL - UNAPPROVED] Revoke the current server-side session,IAM-010,Bearer,LogoutRequest,
