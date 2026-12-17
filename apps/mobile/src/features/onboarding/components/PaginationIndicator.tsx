@@ -59,6 +59,6 @@ const styles = StyleSheet.create({
 
   activeDot: {
     width: 24,
-    backgroundColor: brand.colors.primary,
+    backgroundColor: brand.colors.activeMode,
   },
 });

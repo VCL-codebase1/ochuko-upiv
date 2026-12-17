@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import { useTypography } from '../../../theme/fonts';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-
+import { LinearGradient } from 'expo-linear-gradient';
 import { GradientButton } from '../../../components/ui/GradientButton';
 import { brand } from '../../../theme/brand';
 
@@ -76,7 +76,17 @@ export function OnboardingSlide({
             accessible={false}
           />
         </Animated.View>
-
+<LinearGradient
+    colors={[
+      'rgba(102, 102, 102, 0)',
+      'rgba(0, 0, 0, 0.6)',
+    ]}
+    start={{ x: 0.5, y: 0 }}
+    end={{ x: 0.5, y: 1 }}
+    locations={[0, 1]}
+    style={StyleSheet.absoluteFill}
+    pointerEvents="none"
+  />
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Skip"
@@ -159,7 +169,8 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     borderBottomLeftRadius: brand.radius.md,
     borderBottomRightRadius: brand.radius.md,
-    backgroundColor: brand.colors.border,
+    // backgroundColor: brand.colors.border,
+     backgroundColor: '#D9D9D9',
   },
 
   image: {

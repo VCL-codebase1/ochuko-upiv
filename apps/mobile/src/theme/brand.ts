@@ -1,16 +1,19 @@
 export const brand = {
   colors: {
     primary: '#2072B4',
+
+    activeMode:'#0BB6AA',
     navy: '#071737',
     accent: '#B1D8CB',
     white: '#FFFFFF',
     background: '#F3F9FB',
     surface: '#FFFFFF',
-    text: '#263238',
+    text: '#5B5B5B',
     textSecondary: '#66747C',
     border: '#B8C5CB',
     disabled: '#DCE5E9',
     disabledText: '#647078',
+    
   },
 
   gradients: {
@@ -36,6 +39,7 @@ export const brand = {
     md: 12,
     lg: 16,
     xl: 24,
+    xxl: 48,
     full: 999,
   },
 
