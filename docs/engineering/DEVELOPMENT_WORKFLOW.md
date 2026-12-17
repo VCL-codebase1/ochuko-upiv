@@ -8,4 +8,6 @@
 
 Open a release PR from `dev` to `main` when the integrated changes are ready. Use a merge commit for the release PR to keep `dev` as part of the release history. Both long-lived branches require the engineering lead’s approval and passing CI. Arrange for another team member to open the release PR so the lead can review it.
 
+AI-agent changes follow [AGENTS.md](../../AGENTS.md) and [Ochuko AI-Agent Governance](OCHUKO-AI-AGENT-GOVERNANCE.md); non-trivial work links a completed plan and report from `docs/templates/`.
+
 Formatting runs through Prettier, linting through ESLint and TypeScript uses strict mode across all workspaces. Turbo orchestrates packages with persistent `dev` tasks and caches build outputs. The repository uses CI as the shared gate. Developers can run the same checks before committing without a local hook dependency.

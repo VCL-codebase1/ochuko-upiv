@@ -37,6 +37,22 @@ export class ProblemFilter implements ExceptionFilter {
     const response = host.switchToHttp().getResponse<Response>();
     if (response.headersSent) return;
     let status = error instanceof HttpException ? error.getStatus() : 500;
+    // Express body-parser raises status-bearing errors for oversized payloads.
+    if (!(error instanceof HttpException)) {
+      const candidate =
+        typeof error === 'object' && error !== null && 'status' in error
+          ? error.status
+          : typeof error === 'object' && error !== null && 'statusCode' in error
+            ? error.statusCode
+            : undefined;
+      if (
+        typeof candidate === 'number' &&
+        Number.isInteger(candidate) &&
+        candidate >= 400 &&
+        candidate <= 599
+      )
+        status = candidate;
+    }
     // Express raises URIError on malformed percent-encoded route parameters.
     if (error instanceof URIError) status = 400;
     const title = STATUS_CODES[status] ?? 'Request failed';

@@ -2,9 +2,10 @@ import type { ExecutionContext } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { OrganizationAccessGuard } from '../src/modules/identity/organization-access.guard';
 
+const org = '33333333-3333-4333-8333-333333333333';
 const member = {
   principalId: 'actor',
-  organizationId: 'fixture-org',
+  organizationId: org,
   active: true,
   permissions: new Set(['fixture:read']),
 };
@@ -16,7 +17,7 @@ function fixture(authorization: string | undefined) {
     switchToHttp: () => ({
       getRequest: () => ({
         headers: { authorization },
-        params: { organizationId: 'fixture-org' },
+        params: { organizationId: org },
       }),
     }),
     getHandler: () => undefined,
@@ -47,7 +48,10 @@ it('rejects an invalid session and an authenticated membership from another orga
   await expect(guard.canActivate(context)).rejects.toMatchObject({
     status: 401,
   });
-  resolve.mockResolvedValueOnce({ ...member, organizationId: 'other-org' });
+  resolve.mockResolvedValueOnce({
+    ...member,
+    organizationId: '44444444-4444-4444-8444-444444444444',
+  });
   await expect(guard.canActivate(context)).rejects.toMatchObject({
     status: 403,
   });
@@ -57,5 +61,5 @@ it('allows only the matching active membership with the required permission', as
   const { context, resolve, guard } = fixture('Bearer fixture');
   resolve.mockResolvedValueOnce(member);
   await expect(guard.canActivate(context)).resolves.toBe(true);
-  expect(resolve).toHaveBeenCalledWith('fixture', 'fixture-org');
+  expect(resolve).toHaveBeenCalledWith('fixture', org);
 });

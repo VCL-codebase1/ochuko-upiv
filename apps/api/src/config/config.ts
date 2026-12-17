@@ -24,6 +24,9 @@ const schema = z.object({
     .enum(['0', '1'])
     .default('0')
     .transform((value) => value === '1'),
+  AUTH_ISSUER: z.string().min(1).optional(),
+  AUTH_AUDIENCE: z.string().min(1).optional(),
+  AUTH_ACCESS_PUBLIC_KEY_PEM: z.string().min(1).optional(),
 });
 
 export const CONFIG = Symbol('Config');
@@ -34,6 +37,16 @@ export function readConfig(env: NodeJS.ProcessEnv): Config {
   if (!result.success) {
     throw new Error(
       `Invalid API configuration: ${result.error.issues.map((issue) => issue.path.join('.')).join(', ')}`,
+    );
+  }
+  const auth = [
+    result.data.AUTH_ISSUER,
+    result.data.AUTH_AUDIENCE,
+    result.data.AUTH_ACCESS_PUBLIC_KEY_PEM,
+  ];
+  if (auth.some(Boolean) && !auth.every(Boolean)) {
+    throw new Error(
+      'Invalid API configuration: AUTH_ISSUER, AUTH_AUDIENCE, AUTH_ACCESS_PUBLIC_KEY_PEM',
     );
   }
   if (
