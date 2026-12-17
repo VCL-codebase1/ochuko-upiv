@@ -120,12 +120,18 @@ export function validateBusinessStep(
       if (values.businessPhone.trim() && !isPhone(values.businessPhone)) {
         errors.businessPhone = 'Enter a valid phone number.';
       }
-      if (values.businessEmail.trim() && !isEmail(values.businessEmail.trim())) {
+      if (
+        values.businessEmail.trim() &&
+        !isEmail(values.businessEmail.trim())
+      ) {
         errors.businessEmail = 'Enter a valid business email address.';
       }
     } else {
       requireField('businessAddress', 'Enter the business address.');
-      requireField('countryOfRegistration', 'Enter the country of registration.');
+      requireField(
+        'countryOfRegistration',
+        'Enter the country of registration.',
+      );
     }
   }
 
@@ -152,7 +158,9 @@ export function validateSelectedDocument(document: {
   const mime = document.mimeType?.toLowerCase();
   if (
     !allowedNames.test(document.name) ||
-    (mime && mime !== 'application/octet-stream' && !allowedMimeTypes.includes(mime))
+    (mime &&
+      mime !== 'application/octet-stream' &&
+      !allowedMimeTypes.includes(mime))
   ) {
     return 'Select a PDF, JPG or PNG file.';
   }

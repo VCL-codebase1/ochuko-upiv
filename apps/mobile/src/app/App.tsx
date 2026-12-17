@@ -20,15 +20,11 @@ export default function App() {
           <OnboardingGate
             onComplete={(destination) => {
               setInitialRouteName(
-                destination === 'explore'
-                  ? 'AccountEntry'
-                  : 'Verify',
+                destination === 'explore' ? 'AccountEntry' : 'Verify',
               );
             }}
           >
-            <RootNavigator
-              initialRouteName={initialRouteName}
-            />
+            <RootNavigator initialRouteName={initialRouteName} />
           </OnboardingGate>
         </StartupController>
       </AppProviders>

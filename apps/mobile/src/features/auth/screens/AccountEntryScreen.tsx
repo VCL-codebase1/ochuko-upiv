@@ -1,4 +1,3 @@
-
 import { Image } from 'expo-image';
 import joinNetworkImage from '../../../../assets/auth/join-network.webp';
 import {
@@ -55,9 +54,7 @@ export function AccountEntryScreen({
               accessible={false}
             />
 
-            <Text style={[styles.wordmark, font('semibold')]}>
-              OCHUKO
-            </Text>
+            <Text style={[styles.wordmark, font('semibold')]}>OCHUKO</Text>
           </View>
 
           <View style={styles.introduction}>
@@ -68,11 +65,9 @@ export function AccountEntryScreen({
               Join the OCHUKO network.
             </Text>
 
-            <Text
-              style={[styles.description, font('regular')]}
-            >
-              Create an account to access product verification,
-              registration, traceability and compliance services.
+            <Text style={[styles.description, font('regular')]}>
+              Create an account to access product verification, registration,
+              traceability and compliance services.
             </Text>
           </View>
 
@@ -106,9 +101,7 @@ export function AccountEntryScreen({
           </View>
 
           <View style={styles.footer}>
-            <Text
-              style={[styles.footerText, font('regular')]}
-            >
+            <Text style={[styles.footerText, font('regular')]}>
               Just verifying a product? You can continue{' '}
               <Text
                 accessibilityRole="link"
@@ -130,8 +123,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#F1F5F6',
-    backgroundImage:
-      'linear-gradient(110deg, #F3F5F6 40%, #EAF3F5 100%)',
+    backgroundImage: 'linear-gradient(110deg, #F3F5F6 40%, #EAF3F5 100%)',
   },
 
   scrollContent: {

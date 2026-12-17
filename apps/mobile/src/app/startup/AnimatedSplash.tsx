@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from 'react';
 import { Image } from 'expo-image';
 
@@ -34,26 +33,17 @@ export function AnimatedSplash({
   onReady,
   onError,
 }: AnimatedSplashProps) {
-  const [animationDisplayed, setAnimationDisplayed] =
-    useState(false);
+  const [animationDisplayed, setAnimationDisplayed] = useState(false);
 
-  const [eyeFinished, setEyeFinished] =
-    useState(false);
+  const [eyeFinished, setEyeFinished] = useState(false);
 
-  const [finalFrameReady, setFinalFrameReady] =
-    useState(false);
+  const [finalFrameReady, setFinalFrameReady] = useState(false);
 
-  const reportedPhase = useRef<
-    AnimatedSplashProps['phase'] | null
-  >(null);
+  const reportedPhase = useRef<AnimatedSplashProps['phase'] | null>(null);
 
-  const titleProgress = useRef(
-    new Animated.Value(0),
-  ).current;
+  const titleProgress = useRef(new Animated.Value(0)).current;
 
-  const subtitleProgress = useRef(
-    new Animated.Value(0),
-  ).current;
+  const subtitleProgress = useRef(new Animated.Value(0)).current;
 
   // Begin the reveal timeline only after the animated
   // WebP has been displayed.
@@ -87,12 +77,7 @@ export function AnimatedSplash({
       clearTimeout(timer);
       reveal.stop();
     };
-  }, [
-    phase,
-    animationDisplayed,
-    titleProgress,
-    subtitleProgress,
-  ]);
+  }, [phase, animationDisplayed, titleProgress, subtitleProgress]);
 
   const source =
     phase === 'opening'
@@ -101,36 +86,28 @@ export function AnimatedSplash({
         ? finalFrame
         : animation;
 
-  const showFinalEye =
-    phase === 'final' || eyeFinished;
+  const showFinalEye = phase === 'final' || eyeFinished;
 
-  const showFinalImage =
-    showFinalEye && finalFrameReady;
+  const showFinalImage = showFinalEye && finalFrameReady;
 
   const showOpeningImage =
-    !showFinalImage &&
-    (phase !== 'playing' || !animationDisplayed);
+    !showFinalImage && (phase !== 'playing' || !animationDisplayed);
 
-  const titleTranslateY =
-    titleProgress.interpolate({
-      inputRange: [0, 1],
-      outputRange: [24, 0],
-    });
+  const titleTranslateY = titleProgress.interpolate({
+    inputRange: [0, 1],
+    outputRange: [24, 0],
+  });
 
-  const subtitleTranslateY =
-    subtitleProgress.interpolate({
-      inputRange: [0, 1],
-      outputRange: [16, 0],
-    });
+  const subtitleTranslateY = subtitleProgress.interpolate({
+    inputRange: [0, 1],
+    outputRange: [16, 0],
+  });
 
   const showStaticBrand = phase === 'final';
 
   // Notify the startup controller only once per phase.
   function handleImageDisplay() {
-    if (
-      phase === 'final' ||
-      reportedPhase.current === phase
-    ) {
+    if (phase === 'final' || reportedPhase.current === phase) {
       return;
     }
 
@@ -180,16 +157,11 @@ export function AnimatedSplash({
           key={`splash-primary-${phase}`}
           testID="splash-primary-image"
           source={source}
-          style={[
-            styles.image,
-            showFinalImage && styles.hiddenImage,
-          ]}
+          style={[styles.image, showFinalImage && styles.hiddenImage]}
           contentFit="contain"
           priority="high"
           cachePolicy="memory-disk"
-          autoplay={
-            phase === 'playing' && !eyeFinished
-          }
+          autoplay={phase === 'playing' && !eyeFinished}
           transition={0}
           onDisplay={handleImageDisplay}
           onError={handleImageError}
@@ -224,14 +196,10 @@ export function AnimatedSplash({
               style={[
                 styles.title,
                 {
-                  opacity: showStaticBrand
-                    ? 1
-                    : titleProgress,
+                  opacity: showStaticBrand ? 1 : titleProgress,
                   transform: [
                     {
-                      translateY: showStaticBrand
-                        ? 0
-                        : titleTranslateY,
+                      translateY: showStaticBrand ? 0 : titleTranslateY,
                     },
                   ],
                 },
@@ -246,14 +214,10 @@ export function AnimatedSplash({
               style={[
                 styles.subtitle,
                 {
-                  opacity: showStaticBrand
-                    ? 1
-                    : subtitleProgress,
+                  opacity: showStaticBrand ? 1 : subtitleProgress,
                   transform: [
                     {
-                      translateY: showStaticBrand
-                        ? 0
-                        : subtitleTranslateY,
+                      translateY: showStaticBrand ? 0 : subtitleTranslateY,
                     },
                   ],
                 },

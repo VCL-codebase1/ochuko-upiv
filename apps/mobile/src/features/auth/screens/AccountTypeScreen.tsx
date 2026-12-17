@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 
 import { Image } from 'expo-image';
@@ -21,10 +20,7 @@ import { brand } from '../../../theme/brand';
 
 import logo from '../../../../assets/splash/splash-final.png';
 
-export type AccountType =
-  | 'consumer'
-  | 'business'
-  | 'professional';
+export type AccountType = 'consumer' | 'business' | 'professional';
 
 type AccountTypeScreenProps = {
   onContinue: (accountType: AccountType) => void;
@@ -34,8 +30,7 @@ const accountTypes = [
   {
     id: 'consumer',
     label: 'Consumer',
-    description:
-      'Verify products, make safer purchases, and protect yourself.',
+    description: 'Verify products, make safer purchases, and protect yourself.',
     icon: 'user',
   },
   {
@@ -54,17 +49,12 @@ const accountTypes = [
   },
 ] as const;
 
-export function AccountTypeScreen({
-  onContinue,
-}: AccountTypeScreenProps) {
+export function AccountTypeScreen({ onContinue }: AccountTypeScreenProps) {
   const font = useTypography();
 
-  const [selected, setSelected] =
-    useState<AccountType | null>(null);
+  const [selected, setSelected] = useState<AccountType | null>(null);
 
-  const selectedOption = accountTypes.find(
-    (item) => item.id === selected,
-  );
+  const selectedOption = accountTypes.find((item) => item.id === selected);
 
   return (
     <SafeAreaView style={styles.container}>
@@ -84,9 +74,7 @@ export function AccountTypeScreen({
             accessible={false}
           />
 
-          <Text style={[styles.wordmark, font('semibold')]}>
-            OCHUKO
-          </Text>
+          <Text style={[styles.wordmark, font('semibold')]}>OCHUKO</Text>
         </View>
 
         {/* Introduction */}
@@ -99,11 +87,8 @@ export function AccountTypeScreen({
             What type of account do you need
           </Text>
 
-          <Text
-            style={[styles.description, font('regular')]}
-          >
-            Choose the option that best describes how you will
-            use OCHUKO.
+          <Text style={[styles.description, font('regular')]}>
+            Choose the option that best describes how you will use OCHUKO.
           </Text>
         </View>
 
@@ -113,9 +98,7 @@ export function AccountTypeScreen({
           {accountTypes.map((item) => {
             const isSelected = selected === item.id;
 
-            const iconColor = isSelected
-              ? '#009B98'
-              : '#777777';
+            const iconColor = isSelected ? '#009B98' : '#777777';
 
             return (
               <Pressable
@@ -139,8 +122,7 @@ export function AccountTypeScreen({
                   <View
                     style={[
                       styles.iconContainer,
-                      isSelected &&
-                        styles.selectedIconContainer,
+                      isSelected && styles.selectedIconContainer,
                     ]}
                   >
                     {item.id === 'consumer' ? (
@@ -163,20 +145,13 @@ export function AccountTypeScreen({
 
                   {/* Account title */}
 
-                  <Text
-                    style={[styles.cardTitle, font('bold')]}
-                  >
+                  <Text style={[styles.cardTitle, font('bold')]}>
                     {item.label}
                   </Text>
 
                   {/* Account description */}
 
-                  <Text
-                    style={[
-                      styles.cardDescription,
-                      font('regular'),
-                    ]}
-                  >
+                  <Text style={[styles.cardDescription, font('regular')]}>
                     {item.description}
                   </Text>
                 </View>
@@ -184,14 +159,9 @@ export function AccountTypeScreen({
                 {/* Radio selection */}
 
                 <View
-                  style={[
-                    styles.radio,
-                    isSelected && styles.selectedRadio,
-                  ]}
+                  style={[styles.radio, isSelected && styles.selectedRadio]}
                 >
-                  {isSelected && (
-                    <View style={styles.radioDot} />
-                  )}
+                  {isSelected && <View style={styles.radioDot} />}
                 </View>
               </Pressable>
             );

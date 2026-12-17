@@ -1,4 +1,3 @@
-
 import {
   Pressable,
   ScrollView,
@@ -10,11 +9,8 @@ import {
 } from 'react-native';
 import { Image } from 'expo-image';
 
-import successIllustration from
-  '../../../../assets/auth/registration-success.webp';
-import {
-  Ionicons,
-} from '@expo/vector-icons';
+import successIllustration from '../../../../assets/auth/registration-success.webp';
+import { Ionicons } from '@expo/vector-icons';
 
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -42,15 +38,15 @@ export function ConsumerRegistrationSuccessScreen({
 
   const nextSteps = isPreview
     ? [
-      'Your form details passed local validation.',
-      'Account creation will require the registration service.',
-      'You can continue to public product verification.',
-    ]
+        'Your form details passed local validation.',
+        'Account creation will require the registration service.',
+        'You can continue to public product verification.',
+      ]
     : [
-      'Your account details have been received.',
-      'Start verifying products.',
-      'Follow any required account verification instructions.',
-    ];
+        'Your account details have been received.',
+        'Start verifying products.',
+        'Follow any required account verification instructions.',
+      ];
 
   return (
     <LinearGradient
@@ -75,11 +71,7 @@ export function ConsumerRegistrationSuccessScreen({
             hitSlop={8}
             style={styles.backButton}
           >
-            <Ionicons
-              name="arrow-back"
-              size={24}
-              color="#222222"
-            />
+            <Ionicons name="arrow-back" size={24} color="#222222" />
           </Pressable>
 
           {/* Registration status icon */}
@@ -88,10 +80,7 @@ export function ConsumerRegistrationSuccessScreen({
             style={[
               styles.hero,
               {
-                paddingTop: Math.min(
-                  height * 0.12,
-                  104,
-                ),
+                paddingTop: Math.min(height * 0.12, 104),
               },
             ]}
           >
@@ -107,17 +96,10 @@ export function ConsumerRegistrationSuccessScreen({
               accessibilityRole="header"
               style={[styles.heading, font('bold')]}
             >
-              {isPreview
-                ? 'Registration preview'
-                : 'Registration successful!'}
+              {isPreview ? 'Registration preview' : 'Registration successful!'}
             </Text>
 
-            <Text
-              style={[
-                styles.description,
-                font('regular'),
-              ]}
-            >
+            <Text style={[styles.description, font('regular')]}>
               {isPreview
                 ? 'This is a preview of your registration confirmation.'
                 : 'Your OCHUKO account has been created successfully.'}
@@ -128,21 +110,11 @@ export function ConsumerRegistrationSuccessScreen({
 
           <View style={styles.details}>
             <View style={styles.statusCard}>
-              <Text
-                style={[
-                  styles.cardHeading,
-                  font('semibold'),
-                ]}
-              >
+              <Text style={[styles.cardHeading, font('semibold')]}>
                 Account status
               </Text>
 
-              <Text
-                style={[
-                  styles.cardDescription,
-                  font('regular'),
-                ]}
-              >
+              <Text style={[styles.cardDescription, font('regular')]}>
                 {isPreview
                   ? 'Your form has been validated. No account has been created yet.'
                   : 'Your consumer registration is complete.'}
@@ -152,21 +124,13 @@ export function ConsumerRegistrationSuccessScreen({
             {/* Next steps */}
 
             <View style={styles.nextStepsCard}>
-              <Text
-                style={[
-                  styles.nextStepsHeading,
-                  font('medium'),
-                ]}
-              >
+              <Text style={[styles.nextStepsHeading, font('medium')]}>
                 What happens next?
               </Text>
 
               <View style={styles.nextSteps}>
                 {nextSteps.map((step) => (
-                  <View
-                    key={step}
-                    style={styles.stepRow}
-                  >
+                  <View key={step} style={styles.stepRow}>
                     <Ionicons
                       name="checkmark-circle"
                       size={17}
@@ -174,12 +138,7 @@ export function ConsumerRegistrationSuccessScreen({
                       accessible={false}
                     />
 
-                    <Text
-                      style={[
-                        styles.stepText,
-                        font('regular'),
-                      ]}
-                    >
+                    <Text style={[styles.stepText, font('regular')]}>
                       {step}
                     </Text>
                   </View>

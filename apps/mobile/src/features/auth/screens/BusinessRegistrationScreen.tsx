@@ -137,9 +137,7 @@ function Field({
           autoCapitalize={autoCapitalize ?? 'sentences'}
           autoCorrect={false}
         />
-        {icon && (
-          <Ionicons name={icon} size={19} color={MUTED} />
-        )}
+        {icon && <Ionicons name={icon} size={19} color={MUTED} />}
       </View>
       <FieldError error={error} />
     </View>
@@ -282,7 +280,8 @@ export function BusinessRegistrationScreen({
   const [documents, setDocuments] = useState(emptyBusinessDocuments);
   const [errors, setErrors] = useState<BusinessErrors>({});
   const [picker, setPicker] = useState<PickerState | null>(null);
-  const [pendingCategory, setPendingCategory] = useState<BusinessCategory | null>(null);
+  const [pendingCategory, setPendingCategory] =
+    useState<BusinessCategory | null>(null);
   const [picking, setPicking] = useState(false);
 
   const goToFirstStep = useCallback(() => {
@@ -406,7 +405,9 @@ export function BusinessRegistrationScreen({
 
       if (accepted.length) {
         setDocuments((current) => {
-          const unique = new Map(current[group].map((file) => [file.uri, file]));
+          const unique = new Map(
+            current[group].map((file) => [file.uri, file]),
+          );
           for (const file of accepted) unique.set(file.uri, file);
           return { ...current, [group]: Array.from(unique.values()) };
         });
@@ -496,7 +497,9 @@ export function BusinessRegistrationScreen({
         label={label}
         documents={documents[group]}
         busy={picking}
-        onPick={() => { void pickDocuments(group); }}
+        onPick={() => {
+          void pickDocuments(group);
+        }}
         onRemove={(uri) => removeDocument(group, uri)}
       />
     );
@@ -580,41 +583,82 @@ export function BusinessRegistrationScreen({
 
           {category && step === 1 && (
             <View style={styles.fields}>
-              {field('businessName', 'Registered business name', 'Enter business name', { required: true })}
-              {category === 'manufacturer' && field('tradingName', 'Trading name (optional)', 'Enter trading name')}
-              {field('cacNumber', 'CAC registration number', 'Enter CAC registration number', {
-                required: true,
-                autoCapitalize: 'characters',
-              })}
+              {field(
+                'businessName',
+                'Registered business name',
+                'Enter business name',
+                { required: true },
+              )}
+              {category === 'manufacturer' &&
+                field(
+                  'tradingName',
+                  'Trading name (optional)',
+                  'Enter trading name',
+                )}
+              {field(
+                'cacNumber',
+                'CAC registration number',
+                'Enter CAC registration number',
+                {
+                  required: true,
+                  autoCapitalize: 'characters',
+                },
+              )}
 
               {category === 'manufacturer' ? (
                 <>
-                  {field('businessPhone', 'Business phone number', '+234 800 000 0000', {
-                    required: true,
-                    keyboardType: 'phone-pad',
-                    autoCapitalize: 'none',
-                  })}
-                  {field('businessEmail', 'Business email (optional)', 'Enter business email', {
-                    keyboardType: 'email-address',
-                    autoCapitalize: 'none',
-                  })}
+                  {field(
+                    'businessPhone',
+                    'Business phone number',
+                    '+234 800 000 0000',
+                    {
+                      required: true,
+                      keyboardType: 'phone-pad',
+                      autoCapitalize: 'none',
+                    },
+                  )}
+                  {field(
+                    'businessEmail',
+                    'Business email (optional)',
+                    'Enter business email',
+                    {
+                      keyboardType: 'email-address',
+                      autoCapitalize: 'none',
+                    },
+                  )}
                 </>
               ) : (
                 <>
-                  {field('businessAddress', 'Business address', 'Enter business address', { required: true })}
-                  {field('countryOfRegistration', 'Country of registration', 'Enter country of registration', {
-                    required: true,
-                  })}
-                  {field('importerContact', 'Importer contact details', 'Enter importer contact details')}
+                  {field(
+                    'businessAddress',
+                    'Business address',
+                    'Enter business address',
+                    { required: true },
+                  )}
+                  {field(
+                    'countryOfRegistration',
+                    'Country of registration',
+                    'Enter country of registration',
+                    {
+                      required: true,
+                    },
+                  )}
+                  {field(
+                    'importerContact',
+                    'Importer contact details',
+                    'Enter importer contact details',
+                  )}
                   <SelectField
                     label="Manufacturer relationship (optional)"
                     value={values.manufacturerRelationship}
                     placeholder="Select manufacturer relationship"
-                    onPress={() => selectValue(
-                      'manufacturerRelationship',
-                      'Manufacturer relationship',
-                      ['', ...RELATIONSHIPS],
-                    )}
+                    onPress={() =>
+                      selectValue(
+                        'manufacturerRelationship',
+                        'Manufacturer relationship',
+                        ['', ...RELATIONSHIPS],
+                      )
+                    }
                     testID="business-select-manufacturer-relationship"
                   />
                 </>
@@ -624,26 +668,53 @@ export function BusinessRegistrationScreen({
 
           {category === 'manufacturer' && step === 2 && (
             <View style={styles.fields}>
-              {field('businessAddress', 'Business address', 'Enter business address', { required: true })}
-              {field('countryState', 'Country / state', 'Nigeria / Lagos', { icon: 'location-outline' })}
-              {field('facilityAddress', 'Manufacturing facility address (optional)', 'Enter facility address', { icon: 'location-outline' })}
+              {field(
+                'businessAddress',
+                'Business address',
+                'Enter business address',
+                { required: true },
+              )}
+              {field('countryState', 'Country / state', 'Nigeria / Lagos', {
+                icon: 'location-outline',
+              })}
+              {field(
+                'facilityAddress',
+                'Manufacturing facility address (optional)',
+                'Enter facility address',
+                { icon: 'location-outline' },
+              )}
               <SelectField
                 label="Industry / product category"
                 value={values.industry}
                 placeholder="Select product category"
                 required
                 error={errors.industry}
-                onPress={() => selectValue('industry', 'Select industry / product category', INDUSTRIES)}
+                onPress={() =>
+                  selectValue(
+                    'industry',
+                    'Select industry / product category',
+                    INDUSTRIES,
+                  )
+                }
                 testID="business-select-industry"
               />
-              {field('representative', 'Authorised representative', 'Name of representative')}
+              {field(
+                'representative',
+                'Authorised representative',
+                'Name of representative',
+              )}
               {upload('cac', 'CAC and relevant regulatory documents')}
             </View>
           )}
 
           {category === 'importer' && step === 2 && (
             <View style={styles.fields}>
-              {field('representative', 'Authorised representative', 'Name of representative', { required: true })}
+              {field(
+                'representative',
+                'Authorised representative',
+                'Name of representative',
+                { required: true },
+              )}
               {upload('conformity', 'Product conformity documentation')}
               {upload('importAuthorisation', 'Import authorisation documents')}
             </View>
@@ -651,7 +722,8 @@ export function BusinessRegistrationScreen({
 
           {step === 2 && (
             <Text style={[styles.previewNote, font('regular')]}>
-              Files are selected locally in this preview. No documents are uploaded.
+              Files are selected locally in this preview. No documents are
+              uploaded.
             </Text>
           )}
 
@@ -717,49 +789,57 @@ export function BusinessRegistrationScreen({
                   onPress={() => setPendingCategory(null)}
                   style={styles.cancelChange}
                 >
-                  <Text style={[styles.cancelLabel, font('medium')]}>Cancel</Text>
+                  <Text style={[styles.cancelLabel, font('medium')]}>
+                    Cancel
+                  </Text>
                 </Pressable>
               </View>
             ) : (
               <ScrollView keyboardShouldPersistTaps="handled">
-                {picker && picker.options.map((option) => {
-                  const isSelected = picker.value === option.value;
-                  const label = option.label || 'Not specified';
-                  return (
-                    <Pressable
-                      key={option.value}
-                      accessibilityRole="radio"
-                      accessibilityState={{ checked: isSelected }}
-                      accessibilityLabel={label}
-                      testID={`business-picker-${option.value || 'none'}`}
-                      style={[
-                        styles.pickerOption,
-                        isSelected && styles.pickerSelected,
-                      ]}
-                      onPress={() => {
-                        if (
-                          picker.title === 'Select business category' &&
-                          category &&
-                          option.value !== category &&
-                          (option.value === 'manufacturer' || option.value === 'importer')
-                        ) {
-                          setPendingCategory(option.value);
-                          return;
-                        }
-                        const action = picker.onSelect;
-                        closePicker();
-                        action(option.value);
-                      }}
-                    >
-                      <Text style={[styles.pickerLabel, font('regular')]}>
-                        {label}
-                      </Text>
-                      {isSelected && (
-                        <Ionicons name="checkmark-circle" size={22} color={PRIMARY} />
-                      )}
-                    </Pressable>
-                  );
-                })}
+                {picker &&
+                  picker.options.map((option) => {
+                    const isSelected = picker.value === option.value;
+                    const label = option.label || 'Not specified';
+                    return (
+                      <Pressable
+                        key={option.value}
+                        accessibilityRole="radio"
+                        accessibilityState={{ checked: isSelected }}
+                        accessibilityLabel={label}
+                        testID={`business-picker-${option.value || 'none'}`}
+                        style={[
+                          styles.pickerOption,
+                          isSelected && styles.pickerSelected,
+                        ]}
+                        onPress={() => {
+                          if (
+                            picker.title === 'Select business category' &&
+                            category &&
+                            option.value !== category &&
+                            (option.value === 'manufacturer' ||
+                              option.value === 'importer')
+                          ) {
+                            setPendingCategory(option.value);
+                            return;
+                          }
+                          const action = picker.onSelect;
+                          closePicker();
+                          action(option.value);
+                        }}
+                      >
+                        <Text style={[styles.pickerLabel, font('regular')]}>
+                          {label}
+                        </Text>
+                        {isSelected && (
+                          <Ionicons
+                            name="checkmark-circle"
+                            size={22}
+                            color={PRIMARY}
+                          />
+                        )}
+                      </Pressable>
+                    );
+                  })}
               </ScrollView>
             )}
           </View>
@@ -783,14 +863,23 @@ const styles = StyleSheet.create({
   },
   header: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   backButton: {
-    width: 44, height: 44, alignItems: 'center', justifyContent: 'center',
+    width: 44,
+    height: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   brandContainer: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   logo: { width: 24, height: 24 },
   wordmark: { fontSize: 17, color: brand.colors.primary },
   introduction: { marginTop: 30, marginBottom: 26 },
   heading: { fontSize: 24, lineHeight: 31, color: TEXT },
-  description: { marginTop: 6, fontSize: 12, lineHeight: 19, color: MUTED, maxWidth: 320 },
+  description: {
+    marginTop: 6,
+    fontSize: 12,
+    lineHeight: 19,
+    color: MUTED,
+    maxWidth: 320,
+  },
   category: { marginBottom: 4 },
   divider: { height: 1, backgroundColor: '#DADADA', marginVertical: 23 },
   fields: { gap: 15 },
@@ -808,7 +897,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     gap: 8,
   },
-  input: { flex: 1, color: TEXT, fontSize: 14, minHeight: 48, paddingVertical: 10 },
+  input: {
+    flex: 1,
+    color: TEXT,
+    fontSize: 14,
+    minHeight: 48,
+    paddingVertical: 10,
+  },
   select: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -827,7 +922,12 @@ const styles = StyleSheet.create({
   placeholder: { color: '#929292' },
   invalid: { borderColor: DANGER },
   error: { fontSize: 12, color: DANGER, lineHeight: 17 },
-  errorSummary: { fontSize: 13, color: DANGER, marginBottom: 12, lineHeight: 18 },
+  errorSummary: {
+    fontSize: 13,
+    color: DANGER,
+    marginBottom: 12,
+    lineHeight: 18,
+  },
   upload: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -851,16 +951,36 @@ const styles = StyleSheet.create({
   uploadCopy: { flex: 1 },
   uploadTitle: { color: TEXT, fontSize: 14, lineHeight: 20 },
   uploadHint: { color: MUTED, fontSize: 11, lineHeight: 16, marginTop: 2 },
-  fileRow: { flexDirection: 'row', alignItems: 'center', paddingLeft: 10, gap: 8, borderWidth: 1, borderColor: BORDER, borderRadius: 9 },
+  fileRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingLeft: 10,
+    gap: 8,
+    borderWidth: 1,
+    borderColor: BORDER,
+    borderRadius: 9,
+  },
   fileInfo: { flex: 1, paddingVertical: 8 },
   fileName: { color: TEXT, fontSize: 13 },
-  removeButton: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
+  removeButton: {
+    minWidth: 44,
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   previewNote: { fontSize: 12, lineHeight: 18, color: MUTED, marginTop: 20 },
   footer: { marginTop: 30 },
   continueButton: { minHeight: 54, elevation: 0, shadowOpacity: 0 },
   pressed: { opacity: 0.72 },
   modalContainer: { flex: 1, justifyContent: 'flex-end' },
-  modalBackdrop: { position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, backgroundColor: '#00000066' },
+  modalBackdrop: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
+    backgroundColor: '#00000066',
+  },
   sheet: {
     backgroundColor: '#FFFFFF',
     borderTopLeftRadius: 22,
@@ -869,7 +989,12 @@ const styles = StyleSheet.create({
     padding: 16,
     paddingBottom: 32,
   },
-  sheetHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 },
+  sheetHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 10,
+  },
   sheetHeading: { flex: 1, fontSize: 19, color: TEXT },
   pickerOption: {
     minHeight: 54,
@@ -885,7 +1010,11 @@ const styles = StyleSheet.create({
   },
   confirmation: { gap: 14, paddingVertical: 8 },
   confirmationText: { color: MUTED, fontSize: 14, lineHeight: 21 },
-  cancelChange: { minHeight: 44, alignItems: 'center', justifyContent: 'center' },
+  cancelChange: {
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   cancelLabel: { color: PRIMARY, fontSize: 14 },
   pickerSelected: { backgroundColor: '#EAF7F6' },
   pickerLabel: { flex: 1, color: TEXT, fontSize: 15 },

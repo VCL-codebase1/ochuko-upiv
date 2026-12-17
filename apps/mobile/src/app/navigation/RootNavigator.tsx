@@ -1,11 +1,9 @@
-
 import { Alert } from 'react-native';
 
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { VerificationScreen } from '../../features/verification/screens/VerificationScreen';
-import { BusinessRegistrationScreen } from
-  '../../features/auth/screens/BusinessRegistrationScreen';
+import { BusinessRegistrationScreen } from '../../features/auth/screens/BusinessRegistrationScreen';
 import { AccountEntryScreen } from '../../features/auth/screens/AccountEntryScreen';
 import { AccountTypeScreen } from '../../features/auth/screens/AccountTypeScreen';
 import { ConsumerRegistrationScreen } from '../../features/auth/screens/ConsumerRegistrationScreen';
@@ -14,8 +12,7 @@ import { ConsumerRegistrationSuccessScreen } from '../../features/auth/screens/C
 
 import type { RootStackParamList } from './types';
 
-const Stack =
-  createNativeStackNavigator<RootStackParamList>();
+const Stack = createNativeStackNavigator<RootStackParamList>();
 
 type RootNavigatorProps = {
   initialRouteName?: keyof RootStackParamList;
@@ -26,9 +23,7 @@ export function RootNavigator({
 }: RootNavigatorProps) {
   return (
     <NavigationContainer>
-      <Stack.Navigator
-        initialRouteName={initialRouteName}
-      >
+      <Stack.Navigator initialRouteName={initialRouteName}>
         {/* Public product verification */}
 
         <Stack.Screen
@@ -50,15 +45,9 @@ export function RootNavigator({
         >
           {({ navigation }) => (
             <AccountEntryScreen
-              onCreateAccount={() =>
-                navigation.navigate('AccountType')
-              }
-              onSignIn={() =>
-                Alert.alert('Sign in', 'Coming soon')
-              }
-              onContinueAsGuest={() =>
-                navigation.replace('Verify')
-              }
+              onCreateAccount={() => navigation.navigate('AccountType')}
+              onSignIn={() => Alert.alert('Sign in', 'Coming soon')}
+              onContinueAsGuest={() => navigation.replace('Verify')}
             />
           )}
         </Stack.Screen>
@@ -85,10 +74,7 @@ export function RootNavigator({
                     break;
 
                   case 'professional':
-                    Alert.alert(
-                      'Professional registration',
-                      'Coming soon',
-                    );
+                    Alert.alert('Professional registration', 'Coming soon');
                     break;
                 }
               }}
@@ -109,9 +95,7 @@ export function RootNavigator({
             <ConsumerRegistrationScreen
               onSubmit={() => {
                 if (__DEV__) {
-                  navigation.navigate(
-                    'ConsumerEmailVerification',
-                  );
+                  navigation.navigate('ConsumerEmailVerification');
                   return;
                 }
 
@@ -121,10 +105,7 @@ export function RootNavigator({
                 );
               }}
               onSignIn={() => {
-                Alert.alert(
-                  'Sign in',
-                  'Coming soon',
-                );
+                Alert.alert('Sign in', 'Coming soon');
               }}
             />
           )}
@@ -146,9 +127,7 @@ export function RootNavigator({
               onVerify={(code) => {
                 if (!__DEV__ || code !== '22222') {
                   return Promise.reject(
-                    new Error(
-                      'Invalid preview verification code',
-                    ),
+                    new Error('Invalid preview verification code'),
                   );
                 }
 
@@ -172,9 +151,7 @@ export function RootNavigator({
               onResend={() => {
                 if (!__DEV__) {
                   return Promise.reject(
-                    new Error(
-                      'Verification service unavailable',
-                    ),
+                    new Error('Verification service unavailable'),
                   );
                 }
 
@@ -233,9 +210,7 @@ export function RootNavigator({
 
                 navigation.navigate('BusinessCategory');
               }}
-              onSignIn={() =>
-                Alert.alert('Sign in', 'Coming soon')
-              }
+              onSignIn={() => Alert.alert('Sign in', 'Coming soon')}
             />
           )}
         </Stack.Screen>
@@ -253,9 +228,7 @@ export function RootNavigator({
               onComplete={() => {
                 if (!__DEV__) return;
 
-                navigation.navigate(
-                  'BusinessEmailVerification',
-                );
+                navigation.navigate('BusinessEmailVerification');
               }}
             />
           )}
@@ -273,9 +246,7 @@ export function RootNavigator({
               onBack={() => navigation.goBack()}
               onVerify={async (code) => {
                 if (!__DEV__ || code !== '22222') {
-                  throw new Error(
-                    'Invalid preview verification code',
-                  );
+                  throw new Error('Invalid preview verification code');
                 }
 
                 Alert.alert(
@@ -287,9 +258,7 @@ export function RootNavigator({
                       onPress: () =>
                         navigation.reset({
                           index: 0,
-                          routes: [
-                            { name: 'AccountEntry' },
-                          ],
+                          routes: [{ name: 'AccountEntry' }],
                         }),
                     },
                   ],
@@ -297,9 +266,7 @@ export function RootNavigator({
               }}
               onResend={async () => {
                 if (!__DEV__) {
-                  throw new Error(
-                    'Verification service unavailable',
-                  );
+                  throw new Error('Verification service unavailable');
                 }
               }}
             />

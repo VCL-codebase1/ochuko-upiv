@@ -2,7 +2,7 @@ export const brand = {
   colors: {
     primary: '#2072B4',
 
-    activeMode:'#0BB6AA',
+    activeMode: '#0BB6AA',
     navy: '#071737',
     accent: '#B1D8CB',
     white: '#FFFFFF',
@@ -13,7 +13,6 @@ export const brand = {
     border: '#B8C5CB',
     disabled: '#DCE5E9',
     disabledText: '#647078',
-    
   },
 
   gradients: {

@@ -35,7 +35,7 @@ type OnboardingGateProps = PropsWithChildren<{
   onComplete?: (destination: OnboardingDestination) => void;
 }>;
 
-export function OnboardingGate({ children, onComplete, }: OnboardingGateProps) {
+export function OnboardingGate({ children, onComplete }: OnboardingGateProps) {
   const [status, setStatus] = useState<OnboardingStatus>('loading');
 
   const completing = useRef(false);
@@ -43,7 +43,7 @@ export function OnboardingGate({ children, onComplete, }: OnboardingGateProps) {
 
   useEffect(() => {
     mounted.current = true;
-    void onboardingStorage.reset();
+    // void onboardingStorage.reset();
     void withStorageTimeout(onboardingStorage.isCompleted()).then(
       (completed) => {
         if (mounted.current) {
@@ -62,9 +62,7 @@ export function OnboardingGate({ children, onComplete, }: OnboardingGateProps) {
     };
   }, []);
 
-  async function completeOnboarding(
-    destination: OnboardingDestination,
-  ) {
+  async function completeOnboarding(destination: OnboardingDestination) {
     if (completing.current) {
       return;
     }
@@ -100,15 +98,15 @@ export function OnboardingGate({ children, onComplete, }: OnboardingGateProps) {
   }
 
   return (
-  <OnboardingFlow
-    onStartVerifying={() => {
-      void completeOnboarding('verify');
-    }}
-    onExplore={() => {
-      void completeOnboarding('explore');
-    }}
-  />
-);
+    <OnboardingFlow
+      onStartVerifying={() => {
+        void completeOnboarding('verify');
+      }}
+      onExplore={() => {
+        void completeOnboarding('explore');
+      }}
+    />
+  );
 }
 
 const styles = StyleSheet.create({
