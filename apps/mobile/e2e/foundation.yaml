@@ -4,10 +4,25 @@ appId: com.ochuko.upiv
     clearState: true
 
 - extendedWaitUntil:
-    visible: 'Check a product code'
+    visible: 'Know what you buy.'
     timeout: 15000
 
-- assertVisible: 'Check a product code'
+- tapOn:
+    id: onboarding-next
+
+- assertVisible: 'Verify with confidence.'
+
+- tapOn:
+    id: onboarding-next
+
+- assertVisible: 'Welcome'
+
+- tapOn:
+    id: welcome-start-verifying
+
+- extendedWaitUntil:
+    visible: 'Check a product code'
+    timeout: 15000
 
 - tapOn:
     id: verify-code
@@ -27,3 +42,13 @@ appId: com.ochuko.upiv
 - assertVisible: 'Verification temporarily unavailable'
 
 - assertNotVisible: 'This build has no verification service configured.'
+
+- stopApp
+
+- launchApp
+
+- extendedWaitUntil:
+    visible: 'Check a product code'
+    timeout: 15000
+
+- assertNotVisible: 'Know what you buy.'

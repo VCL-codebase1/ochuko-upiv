@@ -6,7 +6,11 @@ module.exports = {
   icon: './assets/splash/splash-opening.png',
 
   version: '0.1.0',
-  platforms: ['ios', 'android'],
+  platforms: ['ios', 'android', 'web'],
+
+  web: {
+    bundler: 'metro',
+  },
   ios: {
     bundleIdentifier: 'com.ochuko.upiv',
     infoPlist: development
@@ -17,6 +21,7 @@ module.exports = {
   plugins: [
     'expo-secure-store',
     'expo-image',
+    'expo-font',
     [
       'expo-build-properties',
       {
