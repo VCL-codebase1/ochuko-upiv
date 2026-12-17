@@ -2,8 +2,8 @@
 
 - Task: establish a strictly governed, contract-first AI-agent implementation system.
 - Branch: `docs/ai-agent-governance` (base `origin/dev`).
-- Commit: to be filled after commit.
-- PR: to be filled after creation.
+- Commit: `f5e532a1102e5236c1cdec1052b3c2c114cba1f2` (governance change; local gates ran on this tree).
+- PR: `docs/ai-agent-governance` → `dev`.
 - Agent/engineer: OpenCode agent.
 - Status: implemented (docs/tooling only; not release-ready and not production approval).
 
