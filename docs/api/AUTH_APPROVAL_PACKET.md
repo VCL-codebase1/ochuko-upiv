@@ -13,8 +13,8 @@ Reviewers are asked to mark each row **Approve**, **Reject**, or **Modify** and 
 
 ## 1. Decision summary — auth transport
 
-| #   | Decision                  | Recommended answer                                                                                                                                                                                                                                                                   | Reviewer decision                |
-| --- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------- |
+| #   | Decision                  | Recommended answer                                                                                                                                                                                                                                                                   | Reviewer decision           |
+| --- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------- |
 | D1  | Credential store          | Add a bounded credential table keyed by `user_id`, holding only the Argon2id PHC record, and a `SECURITY DEFINER` verification function that accepts email + password and returns a generic outcome. Client-supplied hashes are forbidden; `ochuko_app` gets no direct table access. | ☑ Approve (CTO, 2026-12-17) |
 | D2  | MFA precedence            | Verify password first. If MFA is required and the code is absent or invalid, return `401` `mfa_required`. No session is issued until MFA succeeds; `mfa_verified_at` is set at session creation.                                                                                     | ☑ Approve (CTO, 2026-12-17) |
 | D3  | Error codes               | Enumerate `Problem.code`: `invalid_credentials`, `mfa_required`, `refresh_expired`, `refresh_reused`, `unknown_principal`, `rate_limited`, `idempotency_key_reuse`. Generic messages; no account enumeration.                                                                        | ☑ Approve (CTO, 2026-12-17) |
@@ -26,8 +26,8 @@ Reviewers are asked to mark each row **Approve**, **Reject**, or **Modify** and 
 
 ## 2. Wire contract review
 
-| Operation               | Request                                                                | Success             | Documented errors                     | Reviewer decision                |
-| ----------------------- | ---------------------------------------------------------------------- | ------------------- | ------------------------------------- | -------------------------------- |
+| Operation               | Request                                                                | Success             | Documented errors                     | Reviewer decision           |
+| ----------------------- | ---------------------------------------------------------------------- | ------------------- | ------------------------------------- | --------------------------- |
 | `POST /v1/auth/login`   | `LoginRequest`: `email`, `password`, optional `mfaCode`                | `200 TokenResponse` | `400`, `401`, `422`, `429`, `500`     | ☑ Approve (CTO, 2026-12-17) |
 | `POST /v1/auth/refresh` | `RefreshRequest`: `refreshToken`                                       | `200 TokenResponse` | `400`, `401`, `409`, `429`, `500`     | ☑ Approve (CTO, 2026-12-17) |
 | `POST /v1/auth/logout`  | Bearer token + optional `LogoutRequest`                                | `204`               | `401`, `429`, `500`                   | ☑ Approve (CTO, 2026-12-17) |
@@ -35,12 +35,12 @@ Reviewers are asked to mark each row **Approve**, **Reject**, or **Modify** and 
 
 Confirm also: request validators (`auth-requests.ts`) enforce strict shapes and 256-bit base64url refresh tokens; error bodies are RFC 9457 `application/problem+json`; `no-store` on every response.
 
-**Activation rule:** approval changes `x-contract-status` from `draft-proposal` to `draft-baseline`, moves the rows into the approved endpoint register, regenerates the API client, and only then may routes be mounted.
+**Activation rule (updated 2026-12-17, CTO direction):** D1-D8/P1-P6 approved for contract shape; operations promoted to `draft-baseline` in OpenAPI and moved to approved endpoint register. Routes remain **UNMOUNTED**. Mounting still requires ADR 0003 gates: credential-store migration + bounded verifier, key provisioning/KMS (`kid`, issuer/audience, rotation, JWKS publication policy), MFA/recovery policy, permission seed, per-endpoint rate limits + audit implementation, and full `200/400/401/403/404/429/500` HTTP + real-Postgres concurrency/revocation/cross-tenant/load/security evidence + security/engineering sign-off.
 
 ## 3. Permission catalogue review
 
-| #   | Decision                   | Recommended answer                                                                                                                                                                                                                                                    | Reviewer decision                |
-| --- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| #   | Decision                   | Recommended answer                                                                                                                                                                                                                                                    | Reviewer decision           |
+| --- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
 | P1  | Code list / convention     | Approve the 12 proposed `resource:action` codes in `AUTH_PERMISSION_CATALOGUE_DRAFT.md` for v1.                                                                                                                                                                       | ☑ Approve (CTO, 2026-12-17) |
 | P2  | Role mapping               | `org_admin`: all organization-scope write + read codes and `reports:*`; `org_viewer`: organization-scope read codes only; `platform_reviewer`: `admin:roles:read`, `admin:review:write`. **Requires domain-owner confirmation — this is the highest-risk open item.** | ☑ Approve (CTO, 2026-12-17) |
 | P3  | Scope narrowing            | Agency / facility / laboratory scopes do **not** further narrow organization-scope permissions in v1; defer.                                                                                                                                                          | ☑ Approve (CTO, 2026-12-17) |
@@ -81,11 +81,11 @@ Confirm the authorization invariants: permissions are never read from token clai
 
 ## 5. Reviewer sign-off
 
-| Role                        | Name | Approve / Reject / Modify | Date |
-| --------------------------- | ---- | ------------------------- | ---- |
+| Role                        | Name                      | Approve / Reject / Modify                                                                         | Date       |
+| --------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------- | ---------- |
 | CTO                         | Michael (chat-authorized) | Approve D1-D8, P1-P6 as recommended (decision record only; does not satisfy ADR 0003 mount gates) | 2026-12-17 |
-| Identity / IAM domain owner |      |                           |      |
-| Security                    |      |                           |      |
-| Engineering lead            |      |                           |      |
+| Identity / IAM domain owner |                           |                                                                                                   |            |
+| Security                    |                           |                                                                                                   |            |
+| Engineering lead            |                           |                                                                                                   |            |
 
 Once signed, update the linked draft docs, flip the OpenAPI status, regenerate `packages/api-client/src/generated.ts`, move the draft register rows into `endpoint-register.csv`, and open a separate implementation PR per approved operation.

@@ -195,7 +195,7 @@ export interface paths {
         put?: never;
         /**
          * Authenticate with email, password and optional MFA code
-         * @description DRAFT PROPOSAL - NOT APPROVED. Requires CTO and domain-owner review of the wire contract, MFA challenge precedence and credential storage before implementation or activation. Do not mount until ADR 0003 gates are evidenced.
+         * @description CTO-approved wire contract (D1-D8, 2026-12-17). Remains UNMOUNTED until ADR 0003 gates are evidenced: credential store, key provisioning/KMS, MFA/recovery, permission seed, rate-limit/audit implementation, and full HTTP+real-Postgres/load/security coverage.
          */
         post: operations["login"];
         delete?: never;
@@ -215,7 +215,7 @@ export interface paths {
         put?: never;
         /**
          * Rotate a refresh token and issue a replacement access token
-         * @description DRAFT PROPOSAL - NOT APPROVED. Requires CTO and domain-owner review of rotation reuse semantics, response shape and key provisioning before implementation or activation. Do not mount until ADR 0003 gates are evidenced.
+         * @description CTO-approved wire contract (D1-D8, 2026-12-17). Remains UNMOUNTED until ADR 0003 gates are evidenced.
          */
         post: operations["refresh"];
         delete?: never;
@@ -235,7 +235,7 @@ export interface paths {
         put?: never;
         /**
          * Revoke the current server-side session
-         * @description DRAFT PROPOSAL - NOT APPROVED. Requires CTO and domain-owner review of revocation scope and authenticated request shape before implementation or activation. Do not mount until ADR 0003 gates are evidenced.
+         * @description CTO-approved wire contract (D1-D8, 2026-12-17). Remains UNMOUNTED until ADR 0003 gates are evidenced.
          */
         post: operations["logout"];
         delete?: never;

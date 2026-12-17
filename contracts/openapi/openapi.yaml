@@ -595,7 +595,7 @@ paths:
       tags:
       - Identity & Organizations
       summary: Authenticate with email, password and optional MFA code
-      description: 'DRAFT PROPOSAL - NOT APPROVED. Requires CTO and domain-owner review of the wire contract, MFA challenge precedence and credential storage before implementation or activation. Do not mount until ADR 0003 gates are evidenced.'
+      description: 'CTO-approved wire contract (D1-D8, 2026-12-17). Remains UNMOUNTED until ADR 0003 gates are evidenced: credential store, key provisioning/KMS, MFA/recovery, permission seed, rate-limit/audit implementation, and full HTTP+real-Postgres/load/security coverage.'
       x-srd-requirements:
       - IAM-001
       - IAM-007
@@ -619,8 +619,9 @@ paths:
         '429': *id005
         '500': *id006
       security: []
-      x-contract-status: draft-proposal
-      x-approval-required: CTO and domain owners
+      x-contract-status: draft-baseline
+      x-cto-approved: "2026-12-17"
+      x-mount-gate: "ADR-0003"
       x-error-format: RFC 9457 Problem Details
   /v1/auth/refresh:
     post:
@@ -628,7 +629,7 @@ paths:
       tags:
       - Identity & Organizations
       summary: Rotate a refresh token and issue a replacement access token
-      description: 'DRAFT PROPOSAL - NOT APPROVED. Requires CTO and domain-owner review of rotation reuse semantics, response shape and key provisioning before implementation or activation. Do not mount until ADR 0003 gates are evidenced.'
+      description: 'CTO-approved wire contract (D1-D8, 2026-12-17). Remains UNMOUNTED until ADR 0003 gates are evidenced.'
       x-srd-requirements:
       - IAM-008
       parameters: []
@@ -651,8 +652,9 @@ paths:
         '429': *id005
         '500': *id006
       security: []
-      x-contract-status: draft-proposal
-      x-approval-required: CTO and domain owners
+      x-contract-status: draft-baseline
+      x-cto-approved: "2026-12-17"
+      x-mount-gate: "ADR-0003"
       x-error-format: RFC 9457 Problem Details
   /v1/auth/logout:
     post:
@@ -660,7 +662,7 @@ paths:
       tags:
       - Identity & Organizations
       summary: Revoke the current server-side session
-      description: 'DRAFT PROPOSAL - NOT APPROVED. Requires CTO and domain-owner review of revocation scope and authenticated request shape before implementation or activation. Do not mount until ADR 0003 gates are evidenced.'
+      description: 'CTO-approved wire contract (D1-D8, 2026-12-17). Remains UNMOUNTED until ADR 0003 gates are evidenced.'
       x-srd-requirements:
       - IAM-010
       parameters: []
@@ -678,8 +680,9 @@ paths:
         '500': *id006
       security:
       - bearerAuth: []
-      x-contract-status: draft-proposal
-      x-approval-required: CTO and domain owners
+      x-contract-status: draft-baseline
+      x-cto-approved: "2026-12-17"
+      x-mount-gate: "ADR-0003"
       x-error-format: RFC 9457 Problem Details
   /v1/organizations/{organizationId}/submit:
     post:

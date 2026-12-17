@@ -5,6 +5,9 @@ POST,/v1/public/reports,submitPublicSuspiciousReport,Consumer Reports,Submit a s
 GET,/v1/public/safety-alerts,listPublicSafetyAlerts,Public Verification,List currently published public safety alerts,VER-011;RCL-004,Public,,PageGeneric
 GET,/v1/public/education,getConsumerEducation,Consumer Education,Retrieve localized consumer verification guidance,EDU-001;EDU-002,Public,,PageGeneric
 GET,/v1/auth/context,getAuthContext,Identity & Organizations,Resolve current principal and active organization memberships,IAM-001;IAM-003;IAM-004,Bearer,,AuthContext
+POST,/v1/auth/login,login,Identity & Organizations,Authenticate with email password and optional MFA (CTO-approved; unmounted pending ADR 0003 gates),IAM-001;IAM-007,Public,LoginRequest,TokenResponse
+POST,/v1/auth/refresh,refresh,Identity & Organizations,Rotate refresh token and issue replacement access token (CTO-approved; unmounted pending ADR 0003 gates),IAM-008,Public,RefreshRequest,TokenResponse
+POST,/v1/auth/logout,logout,Identity & Organizations,Revoke the current server-side session (CTO-approved; unmounted pending ADR 0003 gates),IAM-010,Bearer,LogoutRequest,
 POST,/v1/organizations,createOrganization,Identity & Organizations,Register an organization for onboarding review,IAM-011;IAM-012;IAM-017,Bearer,OrganizationCreate,Organization
 GET,/v1/organizations,listOrganizations,Identity & Organizations,List organizations visible to the caller,IAM-001;IAM-002,Bearer,,PageOrganizations
 GET,/v1/organizations/{organizationId},getOrganization,Identity & Organizations,Get organization profile and onboarding status,IAM-002;IAM-017;IAM-018,Bearer,,Organization
