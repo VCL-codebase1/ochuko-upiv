@@ -43,9 +43,7 @@ describe('AccountEntryScreen', () => {
 
     expect(screen.getByText('OCHUKO')).toBeTruthy();
 
-    expect(
-      screen.getByText('Join the OCHUKO network.'),
-    ).toBeTruthy();
+    expect(screen.getByText('Join the OCHUKO network.')).toBeTruthy();
 
     expect(
       screen.getByText(
@@ -57,29 +55,17 @@ describe('AccountEntryScreen', () => {
   it('displays all account entry actions', () => {
     setup();
 
-    expect(
-      screen.getByTestId('account-entry-create'),
-    ).toBeTruthy();
+    expect(screen.getByTestId('account-entry-create')).toBeTruthy();
 
-    expect(
-      screen.getByTestId('account-entry-sign-in'),
-    ).toBeTruthy();
+    expect(screen.getByTestId('account-entry-sign-in')).toBeTruthy();
 
-    expect(
-      screen.getByTestId('account-entry-guest'),
-    ).toBeTruthy();
+    expect(screen.getByTestId('account-entry-guest')).toBeTruthy();
   });
 
   it('allows the user to create an account', () => {
-    const {
-      onCreateAccount,
-      onSignIn,
-      onContinueAsGuest,
-    } = setup();
+    const { onCreateAccount, onSignIn, onContinueAsGuest } = setup();
 
-    fireEvent.press(
-      screen.getByTestId('account-entry-create'),
-    );
+    fireEvent.press(screen.getByTestId('account-entry-create'));
 
     expect(onCreateAccount).toHaveBeenCalledTimes(1);
     expect(onSignIn).not.toHaveBeenCalled();
@@ -87,15 +73,9 @@ describe('AccountEntryScreen', () => {
   });
 
   it('allows the user to sign in', () => {
-    const {
-      onCreateAccount,
-      onSignIn,
-      onContinueAsGuest,
-    } = setup();
+    const { onCreateAccount, onSignIn, onContinueAsGuest } = setup();
 
-    fireEvent.press(
-      screen.getByTestId('account-entry-sign-in'),
-    );
+    fireEvent.press(screen.getByTestId('account-entry-sign-in'));
 
     expect(onSignIn).toHaveBeenCalledTimes(1);
     expect(onCreateAccount).not.toHaveBeenCalled();
@@ -103,15 +83,9 @@ describe('AccountEntryScreen', () => {
   });
 
   it('allows the user to continue without an account', () => {
-    const {
-      onCreateAccount,
-      onSignIn,
-      onContinueAsGuest,
-    } = setup();
+    const { onCreateAccount, onSignIn, onContinueAsGuest } = setup();
 
-    fireEvent.press(
-      screen.getByTestId('account-entry-guest'),
-    );
+    fireEvent.press(screen.getByTestId('account-entry-guest'));
 
     expect(onContinueAsGuest).toHaveBeenCalledTimes(1);
     expect(onCreateAccount).not.toHaveBeenCalled();
@@ -119,11 +93,7 @@ describe('AccountEntryScreen', () => {
   });
 
   it('does not trigger navigation automatically', () => {
-    const {
-      onCreateAccount,
-      onSignIn,
-      onContinueAsGuest,
-    } = setup();
+    const { onCreateAccount, onSignIn, onContinueAsGuest } = setup();
 
     expect(onCreateAccount).not.toHaveBeenCalled();
     expect(onSignIn).not.toHaveBeenCalled();
