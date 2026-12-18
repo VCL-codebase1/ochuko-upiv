@@ -43,7 +43,7 @@ export function OnboardingGate({ children, onComplete }: OnboardingGateProps) {
 
   useEffect(() => {
     mounted.current = true;
-    // void onboardingStorage.reset();
+    void onboardingStorage.reset();
     void withStorageTimeout(onboardingStorage.isCompleted()).then(
       (completed) => {
         if (mounted.current) {

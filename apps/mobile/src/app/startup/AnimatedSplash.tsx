@@ -17,10 +17,10 @@ const EYE_DURATION = 3212;
 const TEXT_DURATION = 400;
 
 export const SPLASH_DURATION = 4300;
-export const SPLASH_BACKGROUND = '#154578';
+export const SPLASH_BACKGROUND = '#FFFFFF';
 
 export const SPLASH_GRADIENT =
-  'linear-gradient(177.96deg, #2072B4 -0.24%, #071737 98.28%)';
+  'linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 100%)';
 
 type AnimatedSplashProps = {
   phase: 'opening' | 'playing' | 'final';
@@ -236,11 +236,9 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: SPLASH_BACKGROUND,
-    backgroundImage: SPLASH_GRADIENT,
     justifyContent: 'center',
     alignItems: 'center',
   },
-
   logoContainer: {
     width: 200,
     alignItems: 'center',
@@ -282,7 +280,7 @@ const styles = StyleSheet.create({
     fontSize: 34,
     fontWeight: '800',
     letterSpacing: 4,
-    color: '#FFFFFF',
+    color: '#071737',
     textAlign: 'center',
     includeFontPadding: false,
   },
@@ -291,7 +289,7 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: '600',
     letterSpacing: 2.5,
-    color: '#B1D8CB',
+    color: '#2072B4',
     textAlign: 'center',
     includeFontPadding: false,
   },
