@@ -33,11 +33,12 @@ type OnboardingSlideProps = {
   pageCount: number;
   onNext: () => void;
   onBack: () => void;
-  onSkip: () => void;
+  // onSkip: () => void;
   motion?: SlideMotion;
   progress?: Animated.AnimatedInterpolation<number>;
   isActive: boolean;
   reducedMotion?: boolean;
+  isAnimationActive?: boolean;
 };
 
 export function OnboardingSlide({
@@ -46,10 +47,11 @@ export function OnboardingSlide({
   pageCount,
   onNext,
   onBack,
-  onSkip,
+  // onSkip,
   motion,
   progress,
   isActive,
+  isAnimationActive = isActive,
   reducedMotion = false,
 }: OnboardingSlideProps) {
   const { width, height } = useWindowDimensions();
@@ -104,7 +106,7 @@ export function OnboardingSlide({
         <View style={styles.headerCenter}>
           <OchukoLogo size={32} />
         </View>
-
+{/* 
         <View style={styles.headerSide}>
           {!isLastSlide && (
             <Pressable
@@ -127,7 +129,7 @@ export function OnboardingSlide({
               </Text>
             </Pressable>
           )}
-        </View>
+        </View> */}
       </View>
 
       {/* Main content */}
@@ -190,7 +192,7 @@ export function OnboardingSlide({
           width={illustrationWidth}
           height={illustrationHeight}
           slideIndex={activeIndex}
-          active={isActive}
+        active={isAnimationActive}
           reducedMotion={reducedMotion}
           progress={progress}
         />
@@ -244,7 +246,7 @@ export function OnboardingSlide({
 
       {/* Bottom navigation */}
 
-      <View style={styles.footer}>
+      {/* <View style={styles.footer}>
         <Pressable
           onPress={onBack}
           disabled={isFirstSlide}
@@ -309,7 +311,7 @@ export function OnboardingSlide({
             />
           )}
         </Pressable>
-      </View>
+      </View> */}
     </View>
   );
 }
@@ -329,8 +331,8 @@ const styles = StyleSheet.create({
   },
 
   headerSide: {
-    width: 48,
-    alignItems: 'flex-end',
+    // width: 100,
+    alignItems: 'center',
     justifyContent: 'center',
   },
 

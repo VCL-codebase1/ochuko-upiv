@@ -50,8 +50,8 @@ export function FloatingElement({
         active,
         reducedMotion,
 
-        entranceDistance: 110,
-        entranceDuration: 850,
+        entranceDistance: 145,
+        entranceDuration: 1000,
         entranceDelay: config.delay,
 
         floatAmplitude: config.amplitude,
@@ -59,7 +59,6 @@ export function FloatingElement({
 
         rotation: config.rotation,
     });
-
     // Responsive card dimensions.
 
     const size = Math.min(

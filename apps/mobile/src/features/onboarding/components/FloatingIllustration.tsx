@@ -19,10 +19,6 @@ import {
   floatingElements,
 } from '../data/floatingElements';
 
-import {
-  useFloatingAnimation,
-} from '../hooks/useFloatingAnimation';
-
 import { FloatingElement } from './FloatingElement';
 
 type FloatingIllustrationProps = {
@@ -46,43 +42,14 @@ export function FloatingIllustration({
 }: FloatingIllustrationProps) {
 
   // Background reference for native glass blur.
+
   const blurTargetRef =
     useRef<ComponentRef<typeof View>>(null);
 
-  // Main illustration entrance and floating animation.
-  const animation = useFloatingAnimation({
-    active,
-    reducedMotion,
-
-    entranceDistance: 65,
-    entranceDuration: 900,
-    entranceDelay: 0,
-
-    floatAmplitude: 5,
-    floatDuration: 5500,
-
-    rotation: 0,
-  });
-
   // Floating icons for the current onboarding screen.
+
   const elements =
     floatingElements[content.id] ?? [];
-
-  // Scroll-driven parallax.
-  const translateX =
-    progress && !reducedMotion
-      ? progress.interpolate({
-          inputRange: [
-            slideIndex - 1,
-            slideIndex,
-            slideIndex + 1,
-          ],
-
-          outputRange: [18, 0, -18],
-
-          extrapolate: 'clamp',
-        })
-      : 0;
 
   return (
     <View
@@ -91,62 +58,35 @@ export function FloatingIllustration({
         { width, height },
       ]}
     >
-      {/* ========================================
-          BACKGROUND BLUR TARGET
-          ======================================== */}
+
+      {/* Background blur target */}
 
       <BlurTargetView
         ref={blurTargetRef}
         style={styles.blurTarget}
       >
 
-        {/* Mint background accent */}
+        {/* Static background accents */}
 
         <View
           pointerEvents="none"
           style={styles.mintGlow}
         />
 
-        {/* Blue background accent */}
-
         <View
           pointerEvents="none"
           style={styles.blueGlow}
         />
-
-        {/* Secondary background accent */}
 
         <View
           pointerEvents="none"
           style={styles.secondaryGlow}
         />
 
-        {/* ======================================
-            MAIN CHARACTER ILLUSTRATION
-            ====================================== */}
+        {/* Static main character illustration */}
 
-        <Animated.View
-          style={[
-            styles.mainIllustration,
-            {
-              opacity: animation.opacity,
+        <View style={styles.mainIllustration}>
 
-              transform: [
-                {
-                  translateX,
-                },
-
-                {
-                  translateY: animation.translateY,
-                },
-
-                {
-                  scale: animation.scale,
-                },
-              ],
-            },
-          ]}
-        >
           <Image
             source={content.image}
             style={styles.image}
@@ -154,13 +94,12 @@ export function FloatingIllustration({
             transition={0}
             accessible={false}
           />
-        </Animated.View>
+
+        </View>
 
       </BlurTargetView>
 
-      {/* ========================================
-          FLOATING GLASS ICONS
-          ======================================== */}
+      {/* Animated floating glass icons */}
 
       {elements.map((config) => (
         <FloatingElement
@@ -259,11 +198,11 @@ const styles = StyleSheet.create({
       'rgba(11, 182, 170, 0.09)',
   },
 
-  // Main character wrapper.
+  // Static main character wrapper.
 
   mainIllustration: {
-    width: '76%',
-    height: '90%',
+    width: '86%',
+    height: '100%',
 
     alignItems: 'center',
     justifyContent: 'center',

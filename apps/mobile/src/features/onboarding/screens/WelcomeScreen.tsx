@@ -113,7 +113,7 @@ export function WelcomeScreen({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: brand.colors.background,
+    backgroundColor: '#ffffff',
     backgroundImage: brand.gradients.surface,
   },
 
@@ -123,7 +123,7 @@ const styles = StyleSheet.create({
 
   hero: {
     width: '100%',
-    backgroundColor: brand.colors.navy,
+    backgroundColor: '#ffffff',
     backgroundImage: brand.gradients.vertical,
     borderBottomLeftRadius: brand.radius.xxl,
     borderBottomRightRadius: brand.radius.xxl,
