@@ -11,7 +11,7 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
-
+import { FloatingIllustration } from './FloatingIllustration';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { brand } from '../../../theme/brand';
@@ -36,6 +36,8 @@ type OnboardingSlideProps = {
   onSkip: () => void;
   motion?: SlideMotion;
   progress?: Animated.AnimatedInterpolation<number>;
+  isActive: boolean;
+  reducedMotion?: boolean;
 };
 
 export function OnboardingSlide({
@@ -47,6 +49,8 @@ export function OnboardingSlide({
   onSkip,
   motion,
   progress,
+  isActive,
+  reducedMotion = false,
 }: OnboardingSlideProps) {
   const { width, height } = useWindowDimensions();
 
@@ -143,7 +147,7 @@ export function OnboardingSlide({
         nestedScrollEnabled
       >
         {/* Illustration */}
-
+        {/* 
         <View
           style={[
             styles.illustrationContainer,
@@ -179,7 +183,18 @@ export function OnboardingSlide({
               accessible={false}
             />
           </Animated.View>
-        </View>
+        </View> */}
+
+        <FloatingIllustration
+          content={content}
+          width={illustrationWidth}
+          height={illustrationHeight}
+          slideIndex={activeIndex}
+          active={isActive}
+          reducedMotion={reducedMotion}
+          progress={progress}
+        />
+
 
         {/* Heading and description */}
 
@@ -242,7 +257,7 @@ export function OnboardingSlide({
           style={({ pressed }) => [
             styles.backButton,
             isFirstSlide &&
-              styles.disabledButton,
+            styles.disabledButton,
             pressed && styles.pressed,
           ]}
         >

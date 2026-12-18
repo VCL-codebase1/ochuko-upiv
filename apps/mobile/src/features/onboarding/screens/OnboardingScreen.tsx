@@ -308,10 +308,13 @@ export function OnboardingScreen({
               }
             >
 
+
               <OnboardingSlide
                 content={content}
                 activeIndex={index}
                 pageCount={ONBOARDING_COUNT}
+                isActive={activeIndex === index}
+                reducedMotion={reducedMotion}
                 onNext={() => handleNext(index)}
                 onBack={() => handleBack(index)}
                 onSkip={() => handleSkip(index)}
@@ -320,6 +323,7 @@ export function OnboardingScreen({
                   reducedMotion ? undefined : progress
                 }
               />
+
 
             </View>
           );

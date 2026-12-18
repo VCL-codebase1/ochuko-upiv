@@ -1,23 +1,28 @@
-import { createContext, useContext, type PropsWithChildren } from 'react';
+
+import {
+  createContext,
+  useContext,
+  type PropsWithChildren,
+} from 'react';
 
 import type { TextStyle } from 'react-native';
 
 import { useFonts } from 'expo-font';
 
 import {
-  Inter_400Regular,
-  Inter_500Medium,
-  Inter_600SemiBold,
-  Inter_700Bold,
-  Inter_800ExtraBold,
-} from '@expo-google-fonts/inter';
+  Montserrat_400Regular,
+  Montserrat_500Medium,
+  Montserrat_600SemiBold,
+  Montserrat_700Bold,
+  Montserrat_800ExtraBold,
+} from '@expo-google-fonts/montserrat';
 
 export const fonts = {
-  regular: 'Inter_400Regular',
-  medium: 'Inter_500Medium',
-  semibold: 'Inter_600SemiBold',
-  bold: 'Inter_700Bold',
-  extraBold: 'Inter_800ExtraBold',
+  regular: 'Montserrat_400Regular',
+  medium: 'Montserrat_500Medium',
+  semibold: 'Montserrat_600SemiBold',
+  bold: 'Montserrat_700Bold',
+  extraBold: 'Montserrat_800ExtraBold',
 } as const;
 
 type FontWeight = keyof typeof fonts;
@@ -30,35 +35,56 @@ const fallbackWeights = {
   extraBold: '800',
 } as const;
 
-const FontContext = createContext(false);
+type FontContextValue = {
+  loaded: boolean;
+  ready: boolean;
+};
 
-export function FontProvider({ children }: PropsWithChildren) {
+const FontContext = createContext<FontContextValue>({
+  loaded: false,
+  ready: false,
+});
+
+export function FontProvider({
+  children,
+}: PropsWithChildren) {
   const [loaded, error] = useFonts({
-    Inter_400Regular,
-    Inter_500Medium,
-    Inter_600SemiBold,
-    Inter_700Bold,
-    Inter_800ExtraBold,
+    Montserrat_400Regular,
+    Montserrat_500Medium,
+    Montserrat_600SemiBold,
+    Montserrat_700Bold,
+    Montserrat_800ExtraBold,
   });
 
   return (
-    <FontContext.Provider value={loaded && !error}>
+    <FontContext.Provider
+      value={{
+        loaded: loaded && !error,
+        ready: loaded || Boolean(error),
+      }}
+    >
       {children}
     </FontContext.Provider>
   );
 }
 
-export function useTypography() {
-  const loaded = useContext(FontContext);
+export function useFontStatus() {
+  return useContext(FontContext);
+}
 
-  return function fontStyle(weight: FontWeight = 'regular'): TextStyle {
+export function useTypography() {
+  const { loaded } = useContext(FontContext);
+
+  return function fontStyle(
+    weight: FontWeight = 'regular',
+  ): TextStyle {
     return loaded
       ? {
-          fontFamily: fonts[weight],
-          fontWeight: 'normal',
-        }
+        fontFamily: fonts[weight],
+        fontWeight: 'normal',
+      }
       : {
-          fontWeight: fallbackWeights[weight],
-        };
+        fontWeight: fallbackWeights[weight],
+      };
   };
 }
