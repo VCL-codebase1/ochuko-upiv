@@ -1,7 +1,10 @@
-import { Animated, StyleSheet, View } from 'react-native';
 
+import {
+  Animated,
+  StyleSheet,
+  View,
+} from 'react-native';
 import { brand } from '../../../theme/brand';
-
 type PaginationIndicatorProps = {
   count: number;
   activeIndex: number;
@@ -20,20 +23,32 @@ export function PaginationIndicator({
       accessibilityLabel={`Page ${activeIndex + 1} of ${count}`}
     >
       {Array.from({ length: count }, (_, index) => {
-        const opacity = progress?.interpolate({
-          inputRange: [index - 1, index, index + 1],
-          outputRange: [0.45, 1, 0.45],
-          extrapolate: 'clamp',
-        });
+        const isActive = index === activeIndex;
+
+        const backgroundColor = progress
+          ? progress.interpolate({
+            inputRange: [
+              index - 1,
+              index,
+              index + 1,
+            ],
+            outputRange: [
+              brand.colors.disabled,
+              brand.colors.primary,
+              brand.colors.disabled,
+            ],
+            extrapolate: 'clamp',
+          })
+          : isActive
+            ? brand.colors.primary
+            : brand.colors.disabled;
 
         return (
           <Animated.View
             key={index}
-            testID={`pagination-dot-${index}`}
             style={[
               styles.dot,
-              index === activeIndex && styles.activeDot,
-              opacity !== undefined && { opacity },
+              { backgroundColor },
             ]}
           />
         );
@@ -45,20 +60,14 @@ export function PaginationIndicator({
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
-    justifyContent: 'center',
     alignItems: 'center',
-    gap: 5,
+    justifyContent: 'center',
+    gap: 10,
   },
 
   dot: {
-    width: 8,
-    height: 8,
-    borderRadius: brand.radius.full,
-    backgroundColor: brand.colors.accent,
-  },
-
-  activeDot: {
-    width: 24,
-    backgroundColor: brand.colors.primary,
+    width: 9,
+    height: 9,
+    borderRadius: 4.5,
   },
 });

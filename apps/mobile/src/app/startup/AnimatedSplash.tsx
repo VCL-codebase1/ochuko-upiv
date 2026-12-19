@@ -17,10 +17,10 @@ const EYE_DURATION = 3212;
 const TEXT_DURATION = 400;
 
 export const SPLASH_DURATION = 4300;
-export const SPLASH_BACKGROUND = '#154578';
+export const SPLASH_BACKGROUND = '#FFFFFF';
 
 export const SPLASH_GRADIENT =
-  'linear-gradient(177.96deg, #2072B4 -0.24%, #071737 98.28%)';
+  'linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 100%)';
 
 type AnimatedSplashProps = {
   phase: 'opening' | 'playing' | 'final';
@@ -39,10 +39,14 @@ export function AnimatedSplash({
 
   const [finalFrameReady, setFinalFrameReady] = useState(false);
 
+  const reportedPhase = useRef<AnimatedSplashProps['phase'] | null>(null);
+
   const titleProgress = useRef(new Animated.Value(0)).current;
 
   const subtitleProgress = useRef(new Animated.Value(0)).current;
 
+  // Begin the reveal timeline only after the animated
+  // WebP has been displayed.
   useEffect(() => {
     if (phase !== 'playing' || !animationDisplayed) {
       return;
@@ -86,6 +90,9 @@ export function AnimatedSplash({
 
   const showFinalImage = showFinalEye && finalFrameReady;
 
+  const showOpeningImage =
+    !showFinalImage && (phase !== 'playing' || !animationDisplayed);
+
   const titleTranslateY = titleProgress.interpolate({
     inputRange: [0, 1],
     outputRange: [24, 0],
@@ -98,46 +105,82 @@ export function AnimatedSplash({
 
   const showStaticBrand = phase === 'final';
 
+  // Notify the startup controller only once per phase.
+  function handleImageDisplay() {
+    if (phase === 'final' || reportedPhase.current === phase) {
+      return;
+    }
+
+    if (phase === 'opening') {
+      reportedPhase.current = phase;
+      onReady();
+      return;
+    }
+
+    if (!eyeFinished && !animationDisplayed) {
+      reportedPhase.current = phase;
+      setAnimationDisplayed(true);
+      onReady();
+    }
+  }
+
+  function handleImageError() {
+    if (!showFinalImage) {
+      onError();
+    }
+  }
+
   return (
     <View style={styles.container}>
       <View style={styles.logoContainer}>
-        {/* Animated eye layer */}
+        {/* Persistent opening-frame fallback */}
 
-        <Image
-          key={phase}
-          source={source}
-          style={[styles.image, showFinalImage && styles.hiddenImage]}
-          contentFit="contain"
-          autoplay={phase === 'playing' && !eyeFinished}
-          transition={0}
-          onDisplay={() => {
-            if (phase === 'opening') {
-              onReady();
-            }
-
-            if (phase === 'playing' && !eyeFinished && !animationDisplayed) {
-              setAnimationDisplayed(true);
-              onReady();
-            }
-          }}
-          onError={() => {
-            if (!showFinalImage) {
-              onError();
-            }
-          }}
+        <NativeImage
+          key="opening-fallback"
+          testID="splash-opening-fallback"
+          source={openingFrame}
+          resizeMode="contain"
+          fadeDuration={0}
+          style={[
+            styles.image,
+            styles.absoluteImage,
+            {
+              opacity: showOpeningImage ? 1 : 0,
+            },
+          ]}
           accessible={false}
         />
 
-        {/* Preloaded static eye layer */}
+        {/* Primary animated eye layer */}
+
+        <Image
+          key={`splash-primary-${phase}`}
+          testID="splash-primary-image"
+          source={source}
+          style={[styles.image, showFinalImage && styles.hiddenImage]}
+          contentFit="contain"
+          priority="high"
+          cachePolicy="memory-disk"
+          autoplay={phase === 'playing' && !eyeFinished}
+          transition={0}
+          onDisplay={handleImageDisplay}
+          onError={handleImageError}
+          accessible={false}
+        />
+
+        {/* Preloaded final eye layer */}
 
         <NativeImage
+          key="final-fallback"
+          testID="splash-final-fallback"
           source={finalFrame}
           resizeMode="contain"
+          fadeDuration={0}
           onLoad={() => setFinalFrameReady(true)}
           onError={() => setFinalFrameReady(false)}
           style={[
             styles.image,
-            styles.finalImage,
+            styles.absoluteImage,
             {
               opacity: showFinalImage ? 1 : 0,
             },
@@ -193,22 +236,21 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: SPLASH_BACKGROUND,
-    backgroundImage: SPLASH_GRADIENT,
     justifyContent: 'center',
     alignItems: 'center',
   },
-
   logoContainer: {
     width: 200,
     alignItems: 'center',
     justifyContent: 'center',
   },
+
   image: {
     width: 200,
     height: (200 * 225) / 372,
   },
 
-  finalImage: {
+  absoluteImage: {
     position: 'absolute',
     top: 0,
     left: 0,
@@ -238,7 +280,7 @@ const styles = StyleSheet.create({
     fontSize: 34,
     fontWeight: '800',
     letterSpacing: 4,
-    color: '#FFFFFF',
+    color: '#071737',
     textAlign: 'center',
     includeFontPadding: false,
   },
@@ -247,7 +289,7 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: '600',
     letterSpacing: 2.5,
-    color: '#B1D8CB',
+    color: '#2072B4',
     textAlign: 'center',
     includeFontPadding: false,
   },

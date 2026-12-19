@@ -1,5 +1,9 @@
+
 import shoppingImage from '../../../../assets/onboarding/know-what-you-buy.webp';
+
 import verificationImage from '../../../../assets/onboarding/verify-with-confidence.webp';
+
+import transparencyImage from '../../../../assets/onboarding/trust-starts-with-transparency.webp';
 
 export type OnboardingContent = {
   id: string;
@@ -15,7 +19,7 @@ export const onboardingContent = [
     image: shoppingImage,
     title: 'Know what you buy.',
     description:
-      'Make informed purchasing decisions. Check product information and verification status before you trust a product.',
+      'Check product information before you make a purchase.',
     buttonLabel: 'Next',
   },
   {
@@ -23,7 +27,15 @@ export const onboardingContent = [
     image: verificationImage,
     title: 'Verify with confidence.',
     description:
-      "Scan a product's OCHUKO QR code or enter its product identifier to check available registration, batch and safety information.",
-    buttonLabel: 'Continue',
+      'Check product records and make informed decisions.',
+    buttonLabel: 'Next',
+  },
+  {
+    id: 'product-transparency',
+    image: transparencyImage,
+    title: 'Trust starts with transparency.',
+    description:
+      'Report concerns and stay informed.',
+    buttonLabel: 'Get started',
   },
 ] as const satisfies readonly OnboardingContent[];

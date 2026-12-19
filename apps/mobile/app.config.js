@@ -33,7 +33,7 @@ module.exports = {
     [
       'expo-splash-screen',
       {
-        backgroundColor: '#154578',
+        backgroundColor: '#ffffff',
         image: './assets/splash/splash-opening.png',
         imageWidth: 200,
         resizeMode: 'contain',

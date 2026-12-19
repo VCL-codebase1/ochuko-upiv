@@ -29,8 +29,13 @@ async function withStorageTimeout<T>(operation: Promise<T>): Promise<T> {
     }
   }
 }
+type OnboardingDestination = 'verify' | 'explore';
 
-export function OnboardingGate({ children }: PropsWithChildren) {
+type OnboardingGateProps = PropsWithChildren<{
+  onComplete?: (destination: OnboardingDestination) => void;
+}>;
+
+export function OnboardingGate({ children, onComplete }: OnboardingGateProps) {
   const [status, setStatus] = useState<OnboardingStatus>('loading');
 
   const completing = useRef(false);
@@ -38,7 +43,7 @@ export function OnboardingGate({ children }: PropsWithChildren) {
 
   useEffect(() => {
     mounted.current = true;
-
+    void onboardingStorage.reset();
     void withStorageTimeout(onboardingStorage.isCompleted()).then(
       (completed) => {
         if (mounted.current) {
@@ -57,7 +62,7 @@ export function OnboardingGate({ children }: PropsWithChildren) {
     };
   }, []);
 
-  async function completeOnboarding() {
+  async function completeOnboarding(destination: OnboardingDestination) {
     if (completing.current) {
       return;
     }
@@ -67,10 +72,10 @@ export function OnboardingGate({ children }: PropsWithChildren) {
     try {
       await withStorageTimeout(onboardingStorage.complete());
     } catch {
-      // Storage failure must not block public verification.
-      // Onboarding may appear again on the next launch.
+      // Storage failure must not block access.
     } finally {
       if (mounted.current) {
+        onComplete?.(destination);
         setStatus('completed');
       }
     }
@@ -95,10 +100,10 @@ export function OnboardingGate({ children }: PropsWithChildren) {
   return (
     <OnboardingFlow
       onStartVerifying={() => {
-        void completeOnboarding();
+        void completeOnboarding('verify');
       }}
       onExplore={() => {
-        void completeOnboarding();
+        void completeOnboarding('explore');
       }}
     />
   );

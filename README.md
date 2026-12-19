@@ -1,32 +1,62 @@
-# Ochuko-UPIV
+# OCHUKO — connected account selection
 
-Ochuko is a product authentication, traceability and consumer protection platform. This repository contains the React Native app, NestJS API, draft OpenAPI contract, PostgreSQL schema, Drizzle ORM query mappings and deployment tooling. The current public verification screen accepts a code without an account. The API returns verification unavailable until authoritative records and the signing profile are integrated.
+This drop-in implementation matches the approved joined, diagonal photo montage.
+The three photo panels share two vector boundaries with alternating slopes. Each
+role has its own native accessible radio control and the thin angled areas
+respond through SVG polygons. Only the selected panel is outlined. No role is
+selected on entry. Existing account-type IDs, onContinue callback, Inter
+typography, logo, and GradientButton are preserved.
 
-## Quick start
+## Install on Windows
 
-Install nvm and Docker with the Compose plugin, then run these commands from the repository root. [nvm installation](https://github.com/nvm-sh/nvm)
+1. Stop Metro (Ctrl+C). From C:\ochuko, run:
 
-```sh
-nvm install
-nvm use
-npm install --global pnpm@10.34.9
-pnpm install --frozen-lockfile
-cp .env.example .env
-cp apps/api/.env.example apps/api/.env
-cp apps/mobile/.env.example apps/mobile/.env
-pnpm docker:up
-pnpm db:migrate
-pnpm db:migrate --test
-pnpm dev
-```
+   ```powershell
+   pnpm --filter @ochuko/mobile exec expo install react-native-svg
+   ```
 
-For Android, set the mobile URL to `http://10.0.2.2:3000`. For iOS Simulator, retain `http://127.0.0.1:3000`. See the local guide for native builds and phones. In another terminal, run `pnpm test`, `pnpm api:lint` and `pnpm api:check-generated`.
+2. Extract this ZIP into a temporary location. Copy its apps/mobile/assets/auth/
+   account-types directory and the two TypeScript files under apps/mobile/src/
+   features/auth/screens into the matching directories in C:\ochuko. Replace
+   the existing AccountTypeScreen.tsx only after reviewing the diff. Keep your
+   existing logo, typography, button and navigation code unchanged.
 
-- `apps/api` contains the modular monolith and its HTTP and database tests.
-- `apps/mobile` contains the Expo React Native app and Maestro smoke flow.
-- `packages` contains the typed contract client and shared TypeScript configuration.
-- `contracts` contains the active OpenAPI draft, immutable comparison baseline and source registers.
-- `infrastructure` contains PostgreSQL migrations, the API image and deployment templates.
-- `docs` contains source reconciliation, architecture, development and operations guidance.
+3. In your RootNavigator.tsx AccountType route, pass the optional new back
+   callback to the screen, keeping the existing onContinue switch:
 
-[Implementation assessment](docs/engineering/IMPLEMENTATION_ASSESSMENT.md) · [Local development](docs/engineering/LOCAL_DEVELOPMENT.md) · [Testing](docs/engineering/TESTING_STRATEGY.md) · [CTO delivery report](docs/engineering/DELIVERY_REPORT.md)
+   ```tsx
+   <AccountTypeScreen
+     onBack={() => navigation.goBack()}
+     onContinue={(accountType) => {
+       // Keep the existing consumer/business/professional routing here.
+     }}
+   />
+   ```
+
+4. Run:
+
+   ```powershell
+   pnpm exec prettier --write apps/mobile/src/features/auth/screens/AccountTypeScreen.tsx apps/mobile/src/features/auth/screens/accountTypeGeometry.ts
+   pnpm --filter @ochuko/mobile typecheck
+   pnpm exec eslint apps/mobile
+   pnpm --filter @ochuko/mobile test:unit
+   pnpm --filter @ochuko/mobile exec expo start --go --clear
+   ```
+
+## Device review
+
+- Verify all three photographs load and no white gaps appear at the diagonal seams.
+- Tap the left, right, middle, and near each seam of every role.
+- Check the teal outline and checkmark follow the selected role, and Continue is
+  disabled when the screen first opens.
+- Continue as Consumer should open the existing registration form; other routes
+  retain their current behavior.
+- Test smaller Android devices and iPhone, rotation, larger system text,
+  TalkBack/VoiceOver, back navigation, and scroll to footer.
+- If older tests match the previous dynamic button label, update them to match
+  the stable Continue label or use the preserved testID.
+
+JPEG backgrounds are 1200x600, optimized for static SVG raster loading on both
+platforms. Original branding and existing dependencies are assumed based on
+your prior code. No repository was changed here. Geometry was checked
+independently; full app compilation and device testing require your project.
